@@ -1,0 +1,26 @@
+{
+  "name": "blueslag-nextjs",
+  "version": "1.0.0",
+  "description": "Blueslag marketing site on Next.js (App Router)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "import:legacy": "node scripts/import-legacy.mjs",
+    "test:legacy": "node --test legacy/tests/*.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  },
+  "private": true
+}

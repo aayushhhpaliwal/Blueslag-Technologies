@@ -1,0 +1,4227 @@
+<!-- =====================================================================
+  BLUESLAG EXPERIMENTATION & CRO PAGE (Elementor Custom HTML Ready)
+  URL: https://blueslag.com/experiment/
+  Each section below is self-contained with matching Blueslag tokens,
+  responsive desktop + mobile styles, interactive CRO demos, and modal CTA.
+
+  ELEMENTOR SETUP:
+    Paste this whole file into ONE Elementor "HTML" widget. Page Settings >
+    Page Layout: "Elementor Canvas" (the snippet has its own header and footer).
+    All CSS is scoped to #exp-page, so it cannot restyle the theme, and theme
+    button / link / heading presets cannot restyle the snippet.
+
+  TABLE OF CONTENTS:
+    00. GLOBAL THEME, TYPOGRAPHY & SHARED STYLES
+    01. HEADER, MEGA MENU & MOBILE STICKY CTA
+    02. HERO BANNER & INTERACTIVE SPLIT SIMULATOR (#exp-hero)
+    03. A/B & MULTIVARIATE TESTING ENGINE (#ab-testing)
+    04. CRO AUDITS & BEHAVIORAL DIAGNOSTICS (#cro-audits)
+    05. CHECKOUT & CART OPTIMIZATION (#checkout-optimization)
+    06. 4-WEEK SPRINT METHODOLOGY & PROOF (#process)
+    07. BOTTOM CTA, CONTACT POPUP MODAL & FOOTER (#contact-modal)
+===================================================================== -->
+
+<style>
+/* ELEMENTOR / WORDPRESS GUARDS
+   The page is scoped to #exp-page. These few rules only touch the Elementor wrappers that
+   directly hold it, so the snippet runs edge to edge even in a boxed container. */
+.e-con:has(> .elementor-widget-html #exp-page),
+.e-con:has(> .e-con-inner > .elementor-widget-html #exp-page),
+.e-con-inner:has(> .elementor-widget-html #exp-page) { --padding-top: 0px; --padding-right: 0px; --padding-bottom: 0px; --padding-left: 0px; --gap: 0px; --row-gap: 0px; --column-gap: 0px; --content-width: 100%; --width: 100%; padding: 0; max-width: none; }
+.elementor-section:has(.elementor-widget-html #exp-page) > .elementor-container { max-width: none; }
+.elementor-column:has(.elementor-widget-html #exp-page) > .elementor-widget-wrap { padding: 0; }
+.elementor-widget-html:has(#exp-page) { width: 100%; max-width: none; margin: 0; }
+.elementor-widget-html:has(#exp-page) > .elementor-widget-container { margin: 0; padding: 0; }
+#exp-portal { display: contents !important; }
+/* Page-level settings the page's own html/body rules used to carry; they only apply
+   on the WordPress page that holds this snippet */
+html:has(#exp-page) { scroll-behavior: auto; overflow-anchor: none; overflow-x: clip; background: #F7F3EB; }
+body:has(#exp-page) { margin: 0; overflow-x: clip; background: #F7F3EB; }
+/* The snippet brings its own header and footer: hide the theme's (Hello Elementor header,
+   footer and page title, or Elementor Pro theme-builder header/footer) on this page only.
+   With Page Layout "Elementor Canvas" these are not printed at all. */
+body:has(#exp-page) :is(.site-header, .site-footer, .page-header, .elementor-location-header, .elementor-location-footer) { display: none !important; }
+/* Logged-in WordPress admin bar: keep the sticky header below it */
+body.admin-bar #exp-page .nav { top: 32px; }
+@media (max-width: 782px) { body.admin-bar #exp-page .nav { top: 46px; } }
+@media (max-width: 600px) { body.admin-bar #exp-page .nav { top: 0; } }
+/* Baseline so theme / Elementor Site Settings typography and button presets do not leak in.
+   Buttons and fields drop every theme/kit property back to the browser default; the page's
+   own (more specific) rules then apply exactly as they do on a blank page. */
+:is(#exp-page,#exp-portal) :is(button, input, select, textarea) { all: revert; box-sizing: border-box; }
+:is(#exp-page,#exp-portal) :is(h1,h2,h3,h4,h5,h6) { color: inherit; font-family: inherit; font-weight: 700; font-style: normal; line-height: inherit; letter-spacing: inherit; text-transform: none; text-decoration: none; }
+:is(#exp-page,#exp-portal) h1 { font-size: 2em; margin-block: .67em; }
+:is(#exp-page,#exp-portal) h2 { font-size: 1.5em; margin-block: .83em; }
+:is(#exp-page,#exp-portal) h3 { font-size: 1.17em; margin-block: 1em; }
+:is(#exp-page,#exp-portal) h4 { font-size: 1em; margin-block: 1.33em; }
+:is(#exp-page,#exp-portal) p { margin-block: 1em; }
+:is(#exp-page,#exp-portal) img { height: auto; border: 0; border-radius: 0; box-shadow: none; }
+/* Theme layout classes (.wrap/.container) can carry a max-width; the page sets its own widths */
+:is(#exp-page,#exp-portal) :is(.wrap, .container) { max-width: none; }
+:is(#exp-page,#exp-portal) label { display: inline; line-height: inherit; vertical-align: baseline; }
+</style>
+
+<div class="exp-page" id="exp-page" data-elementor-custom-html>
+
+
+
+<!-- =====================================================================
+  00. GLOBAL THEME, TYPOGRAPHY & SHARED STYLES
+===================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:is(#exp-page,#exp-portal){
+  --ink: #242326;
+  --ink-navy: #0e1a2b;
+  --muted: #6F6A65;
+  --paper: #F7F3EB;
+  --white: #FFFDF9;
+  --lime: #014876;
+  --blue: #025b95;
+  --blue-deep: #013c63;
+  --shopify: #5e8e3e;
+  --shopify-bright: #95bf47;
+  --line: #E9E1D6;
+  --radius: 24px;
+  --wrap: 1260px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --heading-hero: clamp(2.55rem, 4.9vw, 4.45rem);
+  --heading-section: clamp(1.95rem, 3vw, 3.2rem);
+  --heading-card: clamp(1.2rem, 1.5vw, 1.52rem);
+  --section-flow-space: clamp(82px, 6.5vw, 120px);
+}
+
+:is(#exp-page,#exp-portal) *{ box-sizing: border-box; }
+:is(#exp-page,#exp-portal){
+  scroll-behavior: auto;
+  overflow-x: clip;
+  overflow-anchor: none;
+  background: var(--paper);
+}
+:is(#exp-page,#exp-portal){
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 'DM Sans', sans-serif;
+}
+:is(#exp-page,#exp-portal) main{
+  display: block;
+  position: relative;
+  overflow-x: clip;
+}
+:is(#exp-page,#exp-portal) a{ color: inherit; text-decoration: none; }
+:is(#exp-page,#exp-portal) button{ font: inherit; }
+:is(#exp-page,#exp-portal) img{ display: block; max-width: 100%; }
+:is(#exp-page,#exp-portal) button, :is(#exp-page,#exp-portal) a{
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+:is(#exp-page,#exp-portal) button:focus-visible, :is(#exp-page,#exp-portal) a:focus-visible{
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+:is(#exp-page,#exp-portal) .wrap{
+  width: min(calc(100% - 64px), var(--wrap));
+  margin: auto;
+}
+:is(#exp-page,#exp-portal) .eyebrow{
+  font-size: 12px;
+  letter-spacing: .16em;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+:is(#exp-page,#exp-portal) .kicker{
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #024977;
+}
+:is(#exp-page,#exp-portal) .kicker:before{
+  content: '';
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 5px rgba(2, 91, 149, .14);
+}
+:is(#exp-page,#exp-portal) h1, :is(#exp-page,#exp-portal) h2, :is(#exp-page,#exp-portal) h3, :is(#exp-page,#exp-portal) p{ margin-top: 0; }
+:is(#exp-page,#exp-portal) h1, :is(#exp-page,#exp-portal) h2, :is(#exp-page,#exp-portal) h3{
+  font-family: Manrope, sans-serif;
+  letter-spacing: -.028em;
+  line-height: 1.14;
+}
+:is(#exp-page,#exp-portal) h1{
+  font-size: var(--heading-hero);
+  font-weight: 800;
+  line-height: 1.09;
+  letter-spacing: -.032em;
+  text-wrap: balance;
+}
+:is(#exp-page,#exp-portal) h2{
+  font-size: var(--heading-section);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+:is(#exp-page,#exp-portal) h3{
+  font-size: var(--heading-card);
+  line-height: 1.24;
+  letter-spacing: -.02em;
+}
+:is(#exp-page,#exp-portal) .lead{
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  color: var(--muted);
+  line-height: 1.72;
+}
+:is(#exp-page,#exp-portal) .section{
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  padding: var(--section-flow-space) 0;
+  background: var(--paper);
+  color: var(--ink);
+  scroll-margin-top: 118px;
+}
+:is(#exp-page,#exp-portal) #exp-hero,
+:is(#exp-page,#exp-portal) #ab-testing,
+:is(#exp-page,#exp-portal) #cro-audits,
+:is(#exp-page,#exp-portal) #checkout-optimization,
+:is(#exp-page,#exp-portal) #process,
+:is(#exp-page,#exp-portal) #exp-cta{
+  scroll-margin-top: 118px;
+}
+:is(#exp-page,#exp-portal) .center{ text-align: center; }
+:is(#exp-page,#exp-portal) .section-intro{ position: relative; z-index: 1; max-width: 820px; margin: 0 auto 54px; min-width: 0; }
+:is(#exp-page,#exp-portal) .section-intro h2{ margin: 14px 0 18px; min-width: 0; overflow-wrap: break-word; }
+:is(#exp-page,#exp-portal) .section-intro .lead{ max-width: 650px; margin-inline: auto; }
+
+:is(#exp-page,#exp-portal) .btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 24px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #242326;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .32s var(--ease), background .25s ease, border-color .25s ease, color .25s ease;
+  white-space: nowrap;
+}
+:is(#exp-page,#exp-portal) .btn:hover,
+:is(#exp-page,#exp-portal) .btn:focus-visible{
+  transform: translateY(-2px);
+  background: var(--blue);
+  border-color: transparent;
+  color: #fff;
+}
+:is(#exp-page,#exp-portal) .btn.light{
+  background: #ffffff;
+  color: #222222;
+  border-color: #dbd9d5;
+}
+:is(#exp-page,#exp-portal) .btn.light:hover,
+:is(#exp-page,#exp-portal) .btn.light:focus-visible{
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #ffffff;
+}
+:is(#exp-page,#exp-portal) .inline-icon{
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+}
+:is(#exp-page,#exp-portal) .inline-icon svg{
+  width: 17px;
+  height: 17px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:is(#exp-page,#exp-portal) .progress{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #024977;
+  z-index: 150;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+  pointer-events: none;
+}
+
+:is(#exp-page,#exp-portal) .exp-reveal{
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .65s var(--ease), transform .65s var(--ease);
+}
+:is(#exp-page,#exp-portal) .exp-reveal.visible{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Skip layout and paint for sections far below the fold until they approach the viewport. */
+:is(#exp-page,#exp-portal) .exp-defer{
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
+@media (max-width: 760px) {
+  :is(#exp-page,#exp-portal){
+    --section-flow-space: 72px;
+    --heading-hero: clamp(2.15rem, 8.8vw, 3.15rem);
+    --heading-section: clamp(1.7rem, 6.5vw, 2.3rem);
+    --heading-card: clamp(1.15rem, 5vw, 1.4rem);
+  }
+  :is(#exp-page,#exp-portal) .wrap{ width: min(calc(100% - 36px), var(--wrap)); }
+  :is(#exp-page,#exp-portal) .section-intro{ margin-bottom: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(#exp-page,#exp-portal) *, :is(#exp-page,#exp-portal) *:before, :is(#exp-page,#exp-portal) *:after{
+    animation: none !important;
+    transition: none !important;
+  }
+  :is(#exp-page,#exp-portal) .exp-reveal{
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+</style>
+
+<div class="progress" id="progress"></div>
+
+
+<!-- =====================================================================
+  01. HEADER, MEGA MENU & MOBILE STICKY CTA
+===================================================================== -->
+<style>
+:is(#exp-page,#exp-portal) .nav{
+  height: 110px;
+  padding: 18px 24px;
+  margin-bottom: -110px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: transparent;
+  border: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+:is(#exp-page,#exp-portal) .nav.nav-over-contact{
+  background: transparent !important;
+  border-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+:is(#exp-page,#exp-portal) .nav-inner.wrap{
+  position: relative;
+  width: min(100%, 1320px);
+  height: 74px;
+  padding: 0 22px 0 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  background: rgba(255, 255, 255, .76);
+  border: 1px solid rgba(255, 255, 255, .86);
+  border-radius: 999px;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 12px 36px rgba(0, 35, 61, .12);
+  transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+:is(#exp-page,#exp-portal) .nav:not(.nav-over-contact) .nav-inner.wrap{
+  background: rgba(255, 253, 249, .9);
+  border-color: rgba(2, 91, 149, .12);
+  box-shadow: 0 12px 32px rgba(20, 38, 54, .09);
+}
+:is(#exp-page,#exp-portal) .brand{
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  border-radius: 10px;
+  transition: opacity .2s ease;
+}
+:is(#exp-page,#exp-portal) .brand:hover{ opacity: .82; }
+:is(#exp-page,#exp-portal) .brand img{
+  width: clamp(118px, 10vw, 142px);
+  max-height: 42px;
+  object-fit: contain;
+}
+:is(#exp-page,#exp-portal) .navlinks{
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+:is(#exp-page,#exp-portal) .navlinks > a,
+:is(#exp-page,#exp-portal) .navdrop > button{
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: #2b2d34;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+:is(#exp-page,#exp-portal) .nav .navlinks > a:hover,
+:is(#exp-page,#exp-portal) .nav .navlinks > a:focus-visible,
+:is(#exp-page,#exp-portal) .nav .navlinks > a[aria-current="page"],
+:is(#exp-page,#exp-portal) .nav .navdrop > button:hover,
+:is(#exp-page,#exp-portal) .nav .navdrop > button:focus,
+:is(#exp-page,#exp-portal) .nav .navdrop.open > button,
+:is(#exp-page,#exp-portal) .nav .navdrop.is-current > button,
+:is(#exp-page,#exp-portal) .nav .nav-company-link[aria-current="page"],
+:is(#exp-page,#exp-portal) .nav .nav-company-link:hover,
+:is(#exp-page,#exp-portal) .nav .nav-company-link:focus-visible{
+  background: rgba(2, 91, 149, .08);
+  border-color: transparent;
+  color: var(--blue);
+}
+:is(#exp-page,#exp-portal) .nav .navdrop > button:focus:not(:focus-visible),
+:is(#exp-page,#exp-portal) .nav .menu-toggle:focus:not(:focus-visible){
+  outline: none;
+}
+:is(#exp-page,#exp-portal) .navdrop{ position: static; }
+:is(#exp-page,#exp-portal) .navdrop > button{ position: relative; }
+:is(#exp-page,#exp-portal) .navdrop > button:after{
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-top: -2px;
+  border-right: 1.7px solid currentColor;
+  border-bottom: 1.7px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform .25s var(--ease);
+}
+:is(#exp-page,#exp-portal) .navdrop:hover > button:after,
+:is(#exp-page,#exp-portal) .navdrop:focus-within > button:after,
+:is(#exp-page,#exp-portal) .navdrop.open > button:after{
+  transform: translateY(2px) rotate(-135deg);
+}
+:is(#exp-page,#exp-portal) .navdrop:before{
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 54px;
+  height: 44px;
+  display: none;
+  z-index: 1;
+}
+:is(#exp-page,#exp-portal) .navdrop:hover:before,
+:is(#exp-page,#exp-portal) .navdrop:focus-within:before,
+:is(#exp-page,#exp-portal) .navdrop.open:before{
+  display: block;
+}
+:is(#exp-page,#exp-portal) .dropdown{
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  z-index: 2;
+  width: min(100%, 1160px);
+  padding: 0;
+  background: #ffffff;
+  border: 1px solid rgba(2, 73, 119, .1);
+  border-radius: 22px;
+  box-shadow: 0 28px 65px rgba(0, 35, 61, .16);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(10px);
+  transition: opacity .24s ease, transform .28s var(--ease), visibility .24s ease;
+}
+:is(#exp-page,#exp-portal) .navdrop:hover .dropdown,
+:is(#exp-page,#exp-portal) .navdrop:focus-within .dropdown,
+:is(#exp-page,#exp-portal) .navdrop.open .dropdown{
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+:is(#exp-page,#exp-portal) .mega-body{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 32px;
+  padding: 32px 36px 28px;
+  align-items: start;
+}
+:is(#exp-page,#exp-portal) .mega-cols{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 30px;
+}
+:is(#exp-page,#exp-portal) .mega-group{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+:is(#exp-page,#exp-portal) .mega-head,
+:is(#exp-page,#exp-portal) .dropdown a.mega-head-link{
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 6px;
+  font: 700 15px/1.2 Manrope, sans-serif;
+  letter-spacing: -.02em;
+  color: #141926;
+}
+:is(#exp-page,#exp-portal) .dropdown a.mega-head-link{
+  justify-content: flex-start;
+  padding: 5px 10px;
+  margin: -5px -10px 4px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #141926;
+}
+:is(#exp-page,#exp-portal) .dropdown a.mega-head-link[aria-current="page"]{
+  background: rgba(2, 91, 149, .08);
+  color: var(--blue);
+}
+:is(#exp-page,#exp-portal) .dropdown a.mega-head-link:after{
+  margin-left: auto;
+}
+:is(#exp-page,#exp-portal) .mega-head svg,
+:is(#exp-page,#exp-portal) .dropdown a.mega-head-link svg{
+  width: 17px;
+  height: 17px;
+  flex: none;
+  color: #024977;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:is(#exp-page,#exp-portal) .mega-links{
+  display: grid;
+  gap: 2px;
+  padding-left: 26px;
+}
+:is(#exp-page,#exp-portal) .dropdown a{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  margin-inline: -10px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #3d4352;
+  transition: background .2s ease, color .2s ease;
+}
+:is(#exp-page,#exp-portal) .dropdown a:after{
+  content: '→';
+  font-size: 12px;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+:is(#exp-page,#exp-portal) .nav .dropdown a:hover,
+:is(#exp-page,#exp-portal) .nav .dropdown a:focus-visible{
+  background: #e8f3f9;
+  color: var(--blue);
+}
+:is(#exp-page,#exp-portal) .nav .dropdown a:hover:after,
+:is(#exp-page,#exp-portal) .nav .dropdown a:focus-visible:after{
+  opacity: 1;
+  transform: translateX(0);
+}
+:is(#exp-page,#exp-portal) .mega-feature{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 248px;
+  padding: 24px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, #e1f1fb 0%, #d4ebfa 100%);
+  border: 1px solid rgba(2, 73, 119, .08);
+  color: #111827;
+}
+:is(#exp-page,#exp-portal) .mega-feature-top{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+:is(#exp-page,#exp-portal) .mega-feature-title{
+  margin: 0;
+  font: 700 18px/1.2 Manrope, sans-serif;
+  letter-spacing: -.03em;
+  color: #0c172a;
+}
+:is(#exp-page,#exp-portal) .mega-feature-mark{
+  width: 44px;
+  height: 44px;
+  flex: none;
+  color: #0e1e36;
+}
+:is(#exp-page,#exp-portal) .mega-feature p{
+  margin: 0 0 18px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #2f3b4c;
+}
+:is(#exp-page,#exp-portal) .dropdown a.mega-feature-cta{
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 6px 10px;
+  margin: 0 -10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #024977;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:is(#exp-page,#exp-portal) .mega-foot{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 14px 36px;
+  background: #EFEAE0;
+  border-top: 1px solid #E5DDD0;
+}
+:is(#exp-page,#exp-portal) .mega-foot-links{
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+:is(#exp-page,#exp-portal) .dropdown .mega-foot a{
+  display: inline-flex;
+  margin: 0;
+  padding: 4px 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #2a2c33;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:is(#exp-page,#exp-portal) .dropdown .mega-foot a:after,
+:is(#exp-page,#exp-portal) .dropdown a.mega-feature-cta:after{ display: none; }
+:is(#exp-page,#exp-portal) .nav-actions{
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+:is(#exp-page,#exp-portal) .nav-company-link{
+  padding: 9px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: #2b2d34;
+  white-space: nowrap;
+  transition: background .2s ease, color .2s ease;
+}
+:is(#exp-page,#exp-portal) .nav-actions .btn{
+  min-height: 44px;
+  padding: 10px 18px;
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+  font-size: 13.5px;
+  box-shadow: 0 8px 20px rgba(2, 91, 149, .2);
+}
+:is(#exp-page,#exp-portal) .nav .nav-actions .btn:hover,
+:is(#exp-page,#exp-portal) .nav .nav-actions .btn:focus,
+:is(#exp-page,#exp-portal) .nav .nav-actions .btn:focus-visible{
+  background: #014876;
+  border-color: #014876;
+  color: #fff;
+  transform: translateY(-2px);
+}
+:is(#exp-page,#exp-portal) .nav-actions .btn.light{
+  background: rgba(255, 255, 255, .72);
+  border-color: rgba(36, 35, 38, .15);
+  color: #242326;
+  box-shadow: none;
+}
+:is(#exp-page,#exp-portal) .nav .nav-actions .btn.light:hover,
+:is(#exp-page,#exp-portal) .nav .nav-actions .btn.light:focus-visible{
+  background: #fff;
+  border-color: var(--blue);
+  color: var(--blue);
+}
+:is(#exp-page,#exp-portal) .nav-actions .arrow{ display: none; }
+:is(#exp-page,#exp-portal) .mobile-nav-actions{ display: none; }
+:is(#exp-page,#exp-portal) .menu-toggle{
+  display: none;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(2, 91, 149, .08);
+  color: #1c2430;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+:is(#exp-page,#exp-portal) .menu-toggle svg{
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+:is(#exp-page,#exp-portal) .menu-toggle-line{
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform .25s var(--ease), opacity .2s ease;
+}
+:is(#exp-page,#exp-portal) .menu-toggle.is-open .menu-toggle-line--top{ transform: translateY(5px) rotate(45deg); }
+:is(#exp-page,#exp-portal) .menu-toggle.is-open .menu-toggle-line--mid{ opacity: 0; }
+:is(#exp-page,#exp-portal) .menu-toggle.is-open .menu-toggle-line--bot{ transform: translateY(-5px) rotate(-45deg); }
+:is(#exp-page,#exp-portal) .nav .menu-toggle:hover,
+:is(#exp-page,#exp-portal) .nav .menu-toggle:focus{
+  background: rgba(2, 91, 149, .14);
+  border-color: transparent;
+  color: var(--blue);
+}
+:is(#exp-page,#exp-portal) .nav .menu-toggle.is-open,
+:is(#exp-page,#exp-portal) .nav .menu-toggle.is-open:hover,
+:is(#exp-page,#exp-portal) .nav .menu-toggle.is-open:focus{
+  background: var(--blue);
+  border-color: transparent;
+  color: #fff;
+}
+
+@media (max-width: 1220px) and (min-width: 1121px) {
+  :is(#exp-page,#exp-portal) .navlinks > a,
+  :is(#exp-page,#exp-portal) .navdrop > button,
+  :is(#exp-page,#exp-portal) .nav-company-link{
+    padding: 8px 8px;
+    font-size: 12.5px;
+  }
+  :is(#exp-page,#exp-portal) .nav-actions .btn{
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+}
+@media (min-width: 1121px) {
+  :is(#exp-page,#exp-portal) .navlinks > a[href="https://blueslag.com/company/"],
+  :is(#exp-page,#exp-portal) .navlinks > a.nav-mobile-only{ display: none; }
+}
+@media (max-width: 1120px) {
+  :is(#exp-page,#exp-portal) .nav{
+    height: 88px;
+    padding: 12px 16px;
+    margin-bottom: -88px;
+  }
+  :is(#exp-page,#exp-portal) .nav-inner.wrap{
+    height: 64px;
+    padding: 0 10px 0 18px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 10px;
+    border-radius: 999px;
+  }
+  :is(#exp-page,#exp-portal) .brand{ grid-column: 1; justify-self: start; }
+  :is(#exp-page,#exp-portal) .brand img{ width: 122px; max-height: 36px; }
+  :is(#exp-page,#exp-portal) .nav-actions{
+    grid-column: 2;
+    justify-self: end;
+    gap: 8px;
+  }
+  :is(#exp-page,#exp-portal) .nav-actions .nav-company-link,
+  :is(#exp-page,#exp-portal) .nav-actions .btn.light{ display: none; }
+  :is(#exp-page,#exp-portal) .nav-actions .btn{
+    min-height: 40px;
+    padding: 8px 15px;
+    font-size: 12.5px;
+    box-shadow: 0 6px 16px rgba(2, 91, 149, .18);
+  }
+  :is(#exp-page,#exp-portal) .menu-toggle{
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+  :is(#exp-page,#exp-portal) .navlinks{
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    z-index: 5;
+    max-height: calc(100vh - 110px);
+    overflow: auto;
+    padding: 14px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    background: rgba(255, 253, 249, .97);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(2, 91, 149, .14);
+    border-radius: 24px;
+    box-shadow: 0 24px 56px rgba(0, 35, 61, .18);
+  }
+  :is(#exp-page,#exp-portal) .navlinks.open{ display: flex; }
+  :is(#exp-page,#exp-portal) .navlinks > a,
+  :is(#exp-page,#exp-portal) .navdrop > button{
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 15px;
+  }
+  :is(#exp-page,#exp-portal) .navdrop{ position: relative; }
+  :is(#exp-page,#exp-portal) .navdrop:before{ display: none !important; }
+  :is(#exp-page,#exp-portal) .navdrop .dropdown{
+    position: static;
+    width: 100%;
+    left: auto;
+    margin-top: 6px;
+    padding: 0;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    background: #F7F3EB;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  :is(#exp-page,#exp-portal) .mega-body{
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 14px;
+  }
+  :is(#exp-page,#exp-portal) .mega-cols{
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  :is(#exp-page,#exp-portal) .mega-links{ padding-left: 22px; }
+  :is(#exp-page,#exp-portal) .navdrop .dropdown a{
+    min-height: 40px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+  }
+  :is(#exp-page,#exp-portal) .mega-feature{ min-height: 0; padding: 16px; }
+  :is(#exp-page,#exp-portal) .mega-foot{ padding: 12px 14px; gap: 8px 14px; }
+  :is(#exp-page,#exp-portal) .navdrop.open .dropdown{ display: block; }
+  :is(#exp-page,#exp-portal) .mobile-nav-actions{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  :is(#exp-page,#exp-portal) .mobile-nav-actions .btn{
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 13px;
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  :is(#exp-page,#exp-portal) .nav .mobile-nav-actions .btn:hover,
+  :is(#exp-page,#exp-portal) .nav .mobile-nav-actions .btn:focus,
+  :is(#exp-page,#exp-portal) .nav .mobile-nav-actions .btn:focus-visible{
+    background: #014876;
+    border-color: #014876;
+    color: #fff;
+  }
+  :is(#exp-page,#exp-portal) .mobile-nav-actions .btn.light{
+    background: #fff;
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  :is(#exp-page,#exp-portal) .nav .mobile-nav-actions .btn.light:hover,
+  :is(#exp-page,#exp-portal) .nav .mobile-nav-actions .btn.light:focus-visible{
+    background: #fff;
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+}
+:is(#exp-page,#exp-portal) .mobile-sticky-cta{ display: none; }
+@media (max-width: 760px) {
+  :is(#exp-page,#exp-portal) .nav{
+    height: 82px;
+    padding: 10px 12px;
+    margin-bottom: -82px;
+  }
+  :is(#exp-page,#exp-portal) .nav-inner{ gap: 10px; }
+  :is(#exp-page,#exp-portal) .nav-inner.wrap{
+    width: 100%;
+    height: 60px;
+    padding: 0 8px 0 16px;
+  }
+  :is(#exp-page,#exp-portal) .brand img{ width: 112px; max-height: 32px; }
+  :is(#exp-page,#exp-portal) .nav-actions{ display: none; }
+  :is(#exp-page,#exp-portal) .mobile-sticky-cta{
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 95;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(180deg, rgba(247, 243, 235, 0) 0%, rgba(247, 243, 235, .86) 38%, rgba(247, 243, 235, .96) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    pointer-events: none;
+  }
+  :is(#exp-page,#exp-portal) .mobile-sticky-cta .mobile-sticky-btn,
+  :is(#exp-page,#exp-portal) .mobile-sticky-cta .mobile-sticky-btn[type="button"]{
+    pointer-events: auto;
+    width: min(100%, 420px);
+    min-height: 50px;
+    padding: 13px 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid #025b95;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #025b95 0%, #014876 100%);
+    color: #ffffff;
+    font: 700 15px/1 'DM Sans', sans-serif;
+    letter-spacing: -.01em;
+    box-shadow: 0 12px 28px rgba(1, 72, 118, .32), inset 0 1px 0 rgba(255, 255, 255, .24);
+    cursor: pointer;
+    transition: transform .25s var(--ease), background .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  :is(#exp-page,#exp-portal) .mobile-sticky-cta .mobile-sticky-btn svg{
+    width: 17px;
+    height: 17px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  :is(#exp-page,#exp-portal) .mobile-sticky-cta .mobile-sticky-btn:hover,
+  :is(#exp-page,#exp-portal) .mobile-sticky-cta .mobile-sticky-btn:focus,
+  :is(#exp-page,#exp-portal) .mobile-sticky-cta .mobile-sticky-btn:focus-visible{
+    background: #014876;
+    border-color: #014876;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(1, 72, 118, .38);
+  }
+}
+@media (max-width: 440px) {
+  :is(#exp-page,#exp-portal) .mobile-nav-actions{ grid-template-columns: 1fr; }
+}
+@media (max-width: 379px) {
+  :is(#exp-page,#exp-portal) .nav-actions{ display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(#exp-page,#exp-portal) .nav-inner.wrap,
+  :is(#exp-page,#exp-portal) .navlinks > a,
+  :is(#exp-page,#exp-portal) .navdrop > button,
+  :is(#exp-page,#exp-portal) .navdrop > button:after,
+  :is(#exp-page,#exp-portal) .dropdown,
+  :is(#exp-page,#exp-portal) .dropdown a,
+  :is(#exp-page,#exp-portal) .dropdown a:after,
+  :is(#exp-page,#exp-portal) .menu-toggle,
+  :is(#exp-page,#exp-portal) .menu-toggle-line,
+  :is(#exp-page,#exp-portal) .mobile-sticky-btn{ transition: none !important; }
+}
+</style>
+<style>
+/* MEGA MENU WIDTH (desktop): the Expertise mega menu opens as a compact panel under the left side of
+   the header bar (not stretched across the page). Phones and tablets are unchanged. */
+@media (min-width: 1121px) {
+  :is(#exp-page,#exp-portal) .dropdown.mega-dropdown{
+    left: 0;
+    width: min(900px, calc(100vw - 48px));
+    transform: translateY(10px);
+  }
+  :is(#exp-page,#exp-portal) .navdrop:hover .dropdown.mega-dropdown,
+  :is(#exp-page,#exp-portal) .navdrop:focus-within .dropdown.mega-dropdown,
+  :is(#exp-page,#exp-portal) .navdrop.open .dropdown.mega-dropdown{ transform: translateY(0); }
+  :is(#exp-page,#exp-portal) .mega-dropdown .mega-body{ grid-template-columns: minmax(0, 1fr) 236px; gap: 26px; padding: 26px 28px 22px; }
+  :is(#exp-page,#exp-portal) .mega-dropdown .mega-cols{ gap: 22px 22px; }
+  :is(#exp-page,#exp-portal) .mega-dropdown .mega-foot{ padding-inline: 28px; }
+}
+</style>
+<style>
+/* MEGA MENU WIDTH (desktop): the Expertise mega menu opens as a compact panel under the left side of
+   the header bar (not stretched across the page). Phones and tablets are unchanged. */
+@media (min-width: 1121px) {
+  :is(#exp-page,#exp-portal) .dropdown.mega-dropdown{
+    left: 0;
+    width: min(980px, calc(100vw - 48px));
+    transform: translateY(10px);
+  }
+  :is(#exp-page,#exp-portal) .navdrop:hover .dropdown.mega-dropdown,
+  :is(#exp-page,#exp-portal) .navdrop:focus-within .dropdown.mega-dropdown,
+  :is(#exp-page,#exp-portal) .navdrop.open .dropdown.mega-dropdown{ transform: translateY(0); }
+  :is(#exp-page,#exp-portal) .mega-dropdown .mega-body{ grid-template-columns: minmax(0, 1fr) 224px; gap: 24px; padding: 26px 28px 22px; }
+  :is(#exp-page,#exp-portal) .mega-dropdown .mega-cols{ gap: 22px 22px; }
+  :is(#exp-page,#exp-portal) .mega-dropdown .mega-foot{ padding-inline: 28px; flex-wrap: nowrap; align-items: center; gap: 12px 20px; }
+  :is(#exp-page,#exp-portal) .mega-dropdown .mega-foot-links{ gap: 8px 16px; }
+}
+</style>
+<style>
+/* MEGA MENU WIDTH (desktop): the Expertise mega menu opens as a compact panel under the left side of
+   the header bar (not stretched across the page). Phones and tablets are unchanged. */
+@media (min-width: 1121px) {
+  :is(#exp-page,#exp-portal) .dropdown.mega-dropdown{
+    left: 0;
+    width: min(980px, calc(100vw - 48px));
+    transform: translateY(10px);
+  }
+  :is(#exp-page,#exp-portal) .navdrop:hover .dropdown.mega-dropdown,
+  :is(#exp-page,#exp-portal) .navdrop:focus-within .dropdown.mega-dropdown,
+  :is(#exp-page,#exp-portal) .navdrop.open .dropdown.mega-dropdown{ transform: translateY(0); }
+  :is(#exp-page,#exp-portal) .mega-dropdown .mega-body{ grid-template-columns: minmax(0, 1fr) 224px; gap: 24px; padding: 26px 28px 22px; }
+  :is(#exp-page,#exp-portal) .mega-dropdown .mega-cols{ gap: 22px 22px; }
+  :is(#exp-page,#exp-portal) .mega-dropdown .mega-foot{ padding-inline: 28px; flex-wrap: nowrap; align-items: center; gap: 12px 20px; }
+  :is(#exp-page,#exp-portal) .mega-dropdown .mega-foot-links{ gap: 6px 12px; justify-content: flex-end; }
+  :is(#exp-page,#exp-portal) .mega-dropdown .mega-foot a{ padding-inline: 4px; white-space: nowrap; }
+  :is(#exp-page,#exp-portal) .mega-dropdown .mega-foot > a{ flex: none; }
+}
+</style>
+<style>
+@media (min-width: 1121px){
+  :is(#exp-page,#exp-portal) .dropdown.mega-dropdown{left:50%;width:min(1320px,calc(100vw - 48px));transform:translateX(-50%) translateY(10px)}
+  :is(#exp-page,#exp-portal) .navdrop:hover .dropdown.mega-dropdown,:is(#exp-page,#exp-portal) .navdrop:focus-within .dropdown.mega-dropdown,:is(#exp-page,#exp-portal) .navdrop.open .dropdown.mega-dropdown{transform:translateX(-50%) translateY(0)}
+}
+</style>
+<style>
+/* Page-specific: section anchors clear the sticky header on tablets and phones */
+@media (max-width: 1120px) {
+  :is(#exp-page,#exp-portal) .section,
+  :is(#exp-page,#exp-portal) #exp-hero,
+  :is(#exp-page,#exp-portal) #ab-testing,
+  :is(#exp-page,#exp-portal) #cro-audits,
+  :is(#exp-page,#exp-portal) #checkout-optimization,
+  :is(#exp-page,#exp-portal) #process,
+  :is(#exp-page,#exp-portal) #exp-cta{
+    scroll-margin-top: 96px;
+  }
+}
+</style>
+<!-- =====================================================================
+  01b. FULL-SCREEN MOBILE DRAWER (grid tiles + accordion expertise)
+===================================================================== -->
+<style id="bs-drawer-css">
+html.bs-menu-open{ overflow: hidden; }
+@media (max-width: 1120px) {
+  /* header shell turns transparent while the drawer is open so the fixed drawer is viewport-relative */
+  :is(#exp-page,#exp-portal) .nav.menu-open .nav-inner{
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  :is(#exp-page,#exp-portal) .nav .brand,
+  :is(#exp-page,#exp-portal) .nav .menu-toggle{ position: relative; z-index: 4; }
+  :is(#exp-page,#exp-portal) .nav.menu-open .brand img{ filter: brightness(0) invert(1); }
+  :is(#exp-page,#exp-portal) .nav.menu-open .menu-toggle,
+  :is(#exp-page,#exp-portal) .nav.menu-open .menu-toggle:hover,
+  :is(#exp-page,#exp-portal) .nav.menu-open .menu-toggle:focus{
+    background: #fff;
+    color: #012a45;
+    transform: rotate(90deg);
+  }
+
+  /* ---------- the drawer ---------- */
+  :is(#exp-page,#exp-portal) .nav .navlinks{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    grid-auto-rows: max-content;
+    gap: 10px;
+    position: fixed;
+    inset: 0;
+    top: 0; left: 0; right: 0;
+    z-index: 2;
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 104px max(18px, calc((100vw - 720px) / 2)) calc(34px + env(safe-area-inset-bottom, 0px));
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 0;
+    background:
+      radial-gradient(120% 60% at 100% 0%, rgba(2, 145, 230, .55) 0%, rgba(2, 145, 230, 0) 60%),
+      radial-gradient(90% 50% at 0% 100%, rgba(1, 72, 118, .9) 0%, rgba(1, 72, 118, 0) 70%),
+      #04111c;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    counter-reset: bsd;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(.985);
+    transform-origin: calc(100% - 42px) 40px;
+    will-change: opacity, transform;
+    transition: opacity .28s cubic-bezier(.4, 0, .2, 1), transform .32s cubic-bezier(.4, 0, .2, 1), visibility 0s linear .32s;
+  }
+  :is(#exp-page,#exp-portal) .nav .navlinks.open{
+    display: grid;
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+    transition: opacity .38s cubic-bezier(.22, 1, .36, 1), transform .5s cubic-bezier(.22, 1, .36, 1), visibility 0s;
+  }
+  /* kicker row */
+  :is(#exp-page,#exp-portal) .nav .navlinks::before{
+    content: 'Menu \00B7  Blueslag Technologies';
+    grid-column: 1 / -1;
+    margin: 0 2px 6px;
+    font: 700 11px/1 'DM Sans', sans-serif;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .5);
+  }
+  /* drifting glow orbs + dotted grid */
+  :is(#exp-page,#exp-portal) .nav .navlinks::after{
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .12) 1px, transparent 1.4px) 0 0 / 22px 22px,
+      radial-gradient(260px 260px at 18% 22%, rgba(66, 190, 255, .22), transparent 70%),
+      radial-gradient(300px 300px at 86% 78%, rgba(120, 90, 255, .18), transparent 70%);
+  }
+  :is(#exp-page,#exp-portal) .nav .navlinks > *{ position: relative; z-index: 1; }
+
+  /* staggered entrance */
+  :is(#exp-page,#exp-portal) .nav .navlinks > .navdrop,
+  :is(#exp-page,#exp-portal) .nav .navlinks > a,
+  :is(#exp-page,#exp-portal) .nav .navlinks > .mobile-nav-actions{
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition: opacity .16s ease, transform .2s ease, background .25s ease, border-color .25s ease;
+  }
+  :is(#exp-page,#exp-portal) .nav .navlinks.open > .navdrop,
+  :is(#exp-page,#exp-portal) .nav .navlinks.open > a,
+  :is(#exp-page,#exp-portal) .nav .navlinks.open > .mobile-nav-actions{ opacity: 1; transform: none; transition: opacity .4s ease, transform .55s cubic-bezier(.22, 1, .36, 1), background .25s ease, border-color .25s ease; }
+  :is(#exp-page,#exp-portal) .nav .navlinks.open > :nth-child(1){ transition-delay: 0.06s; }
+  :is(#exp-page,#exp-portal) .nav .navlinks.open > :nth-child(2){ transition-delay: 0.10s; }
+  :is(#exp-page,#exp-portal) .nav .navlinks.open > :nth-child(3){ transition-delay: 0.14s; }
+  :is(#exp-page,#exp-portal) .nav .navlinks.open > :nth-child(4){ transition-delay: 0.18s; }
+  :is(#exp-page,#exp-portal) .nav .navlinks.open > :nth-child(5){ transition-delay: 0.22s; }
+  :is(#exp-page,#exp-portal) .nav .navlinks.open > :nth-child(6){ transition-delay: 0.26s; }
+  :is(#exp-page,#exp-portal) .nav .navlinks.open > :nth-child(7){ transition-delay: 0.30s; }
+  :is(#exp-page,#exp-portal) .nav .navlinks.open > :nth-child(8){ transition-delay: 0.34s; }
+
+  /* ---------- top-level link tiles (grid) ---------- */
+  :is(#exp-page,#exp-portal) .nav .navlinks > a{
+    counter-increment: bsd;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    min-height: 112px;
+    padding: 14px 16px 15px;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: linear-gradient(155deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .04));
+    color: #fff;
+    font: 700 19px/1.15 Manrope, 'DM Sans', sans-serif;
+    letter-spacing: -.03em;
+    white-space: normal;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :is(#exp-page,#exp-portal) .nav .navlinks > a::before{
+    content: '0' counter(bsd);
+    position: absolute;
+    left: 16px; top: 14px;
+    font: 600 11px/1 'DM Sans', ui-monospace, monospace;
+    letter-spacing: .14em;
+    color: rgba(255, 255, 255, .5);
+  }
+  :is(#exp-page,#exp-portal) .nav .navlinks > a::after{
+    content: '\2197';
+    position: absolute;
+    right: 12px; top: 10px;
+    width: 30px; height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+    font-size: 15px;
+    transition: transform .35s cubic-bezier(.22, 1, .36, 1), background .25s ease, color .25s ease;
+  }
+  /* per-tile accent glow */
+  :is(#exp-page,#exp-portal) .nav .navlinks > a:nth-of-type(1){ --acc: 255, 143, 92; }
+  :is(#exp-page,#exp-portal) .nav .navlinks > a:nth-of-type(2){ --acc: 96, 205, 255; }
+  :is(#exp-page,#exp-portal) .nav .navlinks > a:nth-of-type(3){ --acc: 167, 139, 255; }
+  :is(#exp-page,#exp-portal) .nav .navlinks > a:nth-of-type(4){ --acc: 120, 232, 170; }
+  :is(#exp-page,#exp-portal) .nav .navlinks > a:nth-of-type(5){ --acc: 255, 208, 96; }
+  :is(#exp-page,#exp-portal) .nav .navlinks > a:nth-of-type(6){ --acc: 255, 120, 170; }
+  :is(#exp-page,#exp-portal) .nav .navlinks > a{
+    background:
+      radial-gradient(90px 90px at 100% 100%, rgba(var(--acc, 255, 255, 255), .32), transparent 70%),
+      linear-gradient(155deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .04));
+  }
+  /* last two tiles (Case Studies / Company) become wide rows */
+  :is(#exp-page,#exp-portal) .nav .navlinks > a.nav-mobile-only{
+    grid-column: 1 / -1;
+    min-height: 66px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 54px;
+    border-radius: 999px;
+  }
+  :is(#exp-page,#exp-portal) .nav .navlinks > a.nav-mobile-only::before{ top: 50%; transform: translateY(-50%); left: 22px; }
+  :is(#exp-page,#exp-portal) .nav .navlinks > a.nav-mobile-only::after{ top: 50%; margin-top: -15px; right: 14px; }
+  :is(#exp-page,#exp-portal) .nav .navlinks > a:hover,
+  :is(#exp-page,#exp-portal) .nav .navlinks > a:focus-visible,
+  :is(#exp-page,#exp-portal) .nav .navlinks > a[aria-current="page"]{
+    background:
+      radial-gradient(130px 130px at 100% 100%, rgba(var(--acc, 255, 255, 255), .5), transparent 70%),
+      linear-gradient(155deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .07));
+    border-color: rgba(var(--acc, 255, 255, 255), .7);
+    color: #fff;
+  }
+  :is(#exp-page,#exp-portal) .nav .navlinks > a:active{ transform: scale(.97); }
+  :is(#exp-page,#exp-portal) .nav .navlinks > a:hover::after,
+  :is(#exp-page,#exp-portal) .nav .navlinks > a:focus-visible::after{
+    transform: rotate(45deg);
+    background: #fff;
+    color: #04111c;
+  }
+
+  /* ---------- Expertise: wide card + accordion ---------- */
+  :is(#exp-page,#exp-portal) .nav .navlinks > .navdrop{
+    grid-column: 1 / -1;
+    border-radius: 26px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    background: linear-gradient(140deg, rgba(255, 255, 255, .17), rgba(255, 255, 255, .05));
+    overflow: hidden;
+  }
+  :is(#exp-page,#exp-portal) .nav .navlinks > .navdrop > button{
+    width: 100%;
+    min-height: 92px;
+    padding: 18px 20px;
+    border-radius: 0;
+    background: none;
+    color: #fff;
+    font: 800 30px/1 Manrope, 'DM Sans', sans-serif;
+    letter-spacing: -.04em;
+    justify-content: space-between;
+  }
+  :is(#exp-page,#exp-portal) .nav .navlinks > .navdrop > button::before{
+    content: 'What we do \2014  6 disciplines';
+    position: absolute;
+    left: 20px; top: 15px;
+    font: 600 10.5px/1 'DM Sans', sans-serif;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .55);
+  }
+  :is(#exp-page,#exp-portal) .nav .navlinks > .navdrop > button{ padding-top: 34px; }
+  :is(#exp-page,#exp-portal) .nav .navlinks > .navdrop > button::after{
+    content: '+';
+    width: 40px; height: 40px;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #04111c;
+    font: 500 26px/1 'DM Sans', sans-serif;
+    transform: none;
+    transition: transform .35s cubic-bezier(.22, 1, .36, 1), background .2s ease;
+  }
+  :is(#exp-page,#exp-portal) .nav .navlinks > .navdrop.open > button::after{ transform: rotate(135deg); background: #6fd0ff; }
+  :is(#exp-page,#exp-portal) .nav .navlinks > .navdrop > button:hover,
+  :is(#exp-page,#exp-portal) .nav .navlinks > .navdrop > button:focus,
+  :is(#exp-page,#exp-portal) .nav .navlinks > .navdrop.open > button,
+  :is(#exp-page,#exp-portal) .nav .navlinks > .navdrop.is-current > button{ background: none; color: #fff; }
+
+  /* dropdown panel: animated height instead of display:none */
+  :is(#exp-page,#exp-portal) .nav .navdrop .dropdown{
+    display: grid;
+    grid-template-rows: 0fr 0fr;
+    position: static;
+    width: 100%;
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+    transition: grid-template-rows .32s cubic-bezier(.4, 0, .2, 1), opacity .2s ease, visibility 0s linear .32s;
+  }
+  :is(#exp-page,#exp-portal) .nav .navdrop.open .dropdown{
+    grid-template-rows: 1fr 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition: grid-template-rows .5s cubic-bezier(.22, 1, .36, 1), opacity .35s ease .05s, visibility 0s;
+  }
+  :is(#exp-page,#exp-portal) .nav .dropdown > *{ min-height: 0; overflow: hidden; }
+  :is(#exp-page,#exp-portal) .nav .mega-body{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 0 12px;
+  }
+  :is(#exp-page,#exp-portal) .nav .mega-feature{ margin-bottom: 12px; }
+  /* sub-grid of discipline cards */
+  :is(#exp-page,#exp-portal) .nav .mega-cols{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  :is(#exp-page,#exp-portal) .nav .mega-group{
+    gap: 8px;
+    padding: 14px 12px 12px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .1);
+    transform: translate3d(0, 10px, 0);
+    opacity: 0;
+    transition: transform .4s cubic-bezier(.22, 1, .36, 1), opacity .3s ease;
+  }
+  :is(#exp-page,#exp-portal) .nav .navdrop.open .mega-group{ transform: none; opacity: 1; }
+  :is(#exp-page,#exp-portal) .nav .navdrop.open .mega-group:nth-child(1){ transition-delay: 0.080s; }
+  :is(#exp-page,#exp-portal) .nav .navdrop.open .mega-group:nth-child(2){ transition-delay: 0.115s; }
+  :is(#exp-page,#exp-portal) .nav .navdrop.open .mega-group:nth-child(3){ transition-delay: 0.150s; }
+  :is(#exp-page,#exp-portal) .nav .navdrop.open .mega-group:nth-child(4){ transition-delay: 0.185s; }
+  :is(#exp-page,#exp-portal) .nav .navdrop.open .mega-group:nth-child(5){ transition-delay: 0.220s; }
+  :is(#exp-page,#exp-portal) .nav .navdrop.open .mega-group:nth-child(6){ transition-delay: 0.255s; }
+  :is(#exp-page,#exp-portal) .nav .mega-head,
+  :is(#exp-page,#exp-portal) .nav .dropdown a.mega-head-link{
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    background: none;
+    color: #fff;
+    font: 700 14px/1.15 Manrope, 'DM Sans', sans-serif;
+    letter-spacing: -.02em;
+  }
+  :is(#exp-page,#exp-portal) .nav .dropdown a.mega-head-link::after{ display: none; }
+  :is(#exp-page,#exp-portal) .nav .mega-head svg,
+  :is(#exp-page,#exp-portal) .nav .dropdown a.mega-head-link svg{
+    width: 34px; height: 34px;
+    padding: 8px;
+    border-radius: 12px;
+    background: rgba(111, 208, 255, .16);
+    color: #8fdcff;
+  }
+  :is(#exp-page,#exp-portal) .nav .mega-links{ padding: 0; gap: 0; }
+  :is(#exp-page,#exp-portal) .nav .dropdown .mega-links a{
+    min-height: 34px;
+    margin: 0;
+    padding: 5px 0;
+    border-radius: 0;
+    border-top: 1px dashed rgba(255, 255, 255, .14);
+    background: none;
+    color: rgba(255, 255, 255, .78);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  :is(#exp-page,#exp-portal) .nav .dropdown .mega-links a::after{ content: '\2192'; opacity: .35; transform: none; margin-left: 8px; }
+  :is(#exp-page,#exp-portal) .nav .dropdown a:hover,
+  :is(#exp-page,#exp-portal) .nav .dropdown a:focus-visible{ background: none; color: #8fdcff; }
+  :is(#exp-page,#exp-portal) .nav .dropdown a:hover::after,
+  :is(#exp-page,#exp-portal) .nav .dropdown a:focus-visible::after{ opacity: 1; transform: translateX(3px); }
+  /* Go With Flow feature card */
+  :is(#exp-page,#exp-portal) .nav .mega-feature{
+    min-height: 0;
+    padding: 16px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #6fd0ff 0%, #4f8bff 55%, #8a6bff 100%);
+    border: 0;
+    color: #04111c;
+  }
+  :is(#exp-page,#exp-portal) .nav .mega-feature p{ color: rgba(4, 17, 28, .8); font-size: 12.5px; }
+  :is(#exp-page,#exp-portal) .nav .mega-feature-title{ color: #04111c; }
+  :is(#exp-page,#exp-portal) .nav .dropdown a.mega-feature-cta{
+    margin: 10px 0 0;
+    padding: 10px 16px;
+    justify-content: center;
+    border-radius: 999px;
+    background: #04111c;
+    color: #fff;
+    font-weight: 700;
+  }
+  :is(#exp-page,#exp-portal) .nav .dropdown a.mega-feature-cta:hover{ background: #04111c; color: #8fdcff; }
+  /* quick-link pills */
+  :is(#exp-page,#exp-portal) .nav .mega-foot{
+    display: block;
+    padding: 0 12px;
+    border: 0;
+    background: none;
+  }
+  :is(#exp-page,#exp-portal) .nav .mega-foot > a{ display: none; }
+  :is(#exp-page,#exp-portal) .nav .mega-foot-links{ display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 16px; }
+  :is(#exp-page,#exp-portal) .nav .dropdown .mega-foot-links a{
+    min-height: 0;
+    margin: 0;
+    padding: 7px 12px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .06);
+    color: rgba(255, 255, 255, .85);
+    font-size: 12px;
+  }
+  :is(#exp-page,#exp-portal) .nav .dropdown .mega-foot-links a::after{ display: none; }
+
+  /* ---------- CTA ---------- */
+  :is(#exp-page,#exp-portal) .nav .navlinks > .mobile-nav-actions{
+    grid-column: 1 / -1;
+    display: grid;
+    margin: 6px 0 0;
+    padding: 0;
+    border: 0;
+  }
+  :is(#exp-page,#exp-portal) .nav .navlinks .mobile-nav-actions .btn{
+    position: relative;
+    min-height: 66px;
+    padding: 0 26px;
+    justify-content: space-between;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(100deg, #fff 0%, #cfeeff 100%);
+    color: #04111c;
+    font: 800 20px/1 Manrope, 'DM Sans', sans-serif;
+    letter-spacing: -.03em;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .35), 0 0 0 6px rgba(111, 208, 255, .14);
+  }
+  :is(#exp-page,#exp-portal) .nav .navlinks .mobile-nav-actions .btn::after{
+    content: '\2192';
+    width: 40px; height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #04111c;
+    color: #fff;
+    font-size: 18px;
+    transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+  }
+  :is(#exp-page,#exp-portal) .nav .navlinks .mobile-nav-actions .btn:hover,
+  :is(#exp-page,#exp-portal) .nav .navlinks .mobile-nav-actions .btn:focus-visible{ background: linear-gradient(100deg, #fff 0%, #a9e0ff 100%); color: #04111c; }
+  :is(#exp-page,#exp-portal) .nav .navlinks .mobile-nav-actions .btn:hover::after{ transform: translateX(4px); }
+}
+@media (max-width: 360px) {
+  :is(#exp-page,#exp-portal) .nav .navlinks{ grid-template-columns: 1fr; }
+  :is(#exp-page,#exp-portal) .nav .mega-cols{ grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(#exp-page,#exp-portal) .nav .navlinks,
+  :is(#exp-page,#exp-portal) .nav .navlinks > *,
+  :is(#exp-page,#exp-portal) .nav .navlinks::after,
+  :is(#exp-page,#exp-portal) .nav .navdrop .dropdown,
+  :is(#exp-page,#exp-portal) .nav .mega-group{ transition: none !important; animation: none !important; }
+}
+</style>
+<header class="nav nav-over-contact">
+  <div class="wrap nav-inner">
+    <a class="brand" href="https://blueslag.com/" aria-label="Blueslag home">
+      <img src="https://blueslag.com/wp-content/uploads/2026/12/cropped-cropped-Bluslag-Orignal-black-1.png" alt="Blueslag Technologies">
+    </a>
+
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <div class="navdrop is-current">
+        <button type="button" aria-expanded="false">Expertise</button>
+        <div class="dropdown mega-dropdown">
+          <div class="mega-body">
+            <div class="mega-cols">
+              <div class="mega-group">
+                <a class="mega-head-link" href="https://blueslag.com/creative/">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                  Creative &amp; UGC
+                </a>
+                <div class="mega-links">
+                  <a href="https://blueslag.com/creative/#reel-video-system">Reel Video Systems</a>
+                  <a href="https://blueslag.com/creative/#ai-video-ugc">UGC &amp; AI Content</a>
+                  <a href="https://blueslag.com/creative/#brand-storytelling">Brand Storytelling</a>
+                  <a href="https://blueslag.com/creative/#landing-pages">Landing Pages</a>
+                </div>
+              </div>
+
+              <div class="mega-group">
+                <a class="mega-head-link" href="https://blueslag.com/performance/">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+                  Performance Growth
+                </a>
+                <div class="mega-links">
+                  <a href="https://blueslag.com/performance/#bsp-structure">Meta &amp; Paid Ads</a>
+                  <a href="https://blueslag.com/performance/#bsp-funnel">Growth Strategy</a>
+                  <a href="https://blueslag.com/performance/#bsp-scaling">Scaling Systems</a>
+                  <a href="https://blueslag.com/performance/#bsp-process">Campaign Iteration</a>
+                  <a href="https://blueslag.com/performance/#ugc-lab">UGC Ad Testing Lab</a>
+                </div>
+              </div>
+
+              <div class="mega-group">
+                <a class="mega-head-link" href="#exp-hero" aria-current="page">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5.5L5.2 17a2.5 2.5 0 0 0 2.2 3.7h9.2a2.5 2.5 0 0 0 2.2-3.7L14 8.5V3"/></svg>
+                  Experimentation
+                </a>
+                <div class="mega-links">
+                  <a href="#ab-testing">A/B Testing</a>
+                  <a href="#cro-audits">CRO Audits</a>
+                  <a href="#checkout-optimization">Checkout Optimization</a>
+                </div>
+              </div>
+
+              <div class="mega-group">
+                <span class="mega-head">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 13v-2M11 13V9M13.5 13v-3"/></svg>
+                  Analytics
+                </span>
+                <div class="mega-links">
+                  <a href="#cro-audits">Heatmaps &amp; Insights</a>
+                  <a href="https://blueslag.com/#services">Behavior Analytics</a>
+                  <a href="https://blueslag.com/#service-showcase">Journey Analytics</a>
+                </div>
+              </div>
+
+              <div class="mega-group">
+                <a class="mega-head-link" href="https://blueslag.com/development/">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3H4a1 1 0 0 0-1 1v5.59a2 2 0 0 0 .59 1.41l9.58 9.59a2 2 0 0 0 2.83 0l4.59-4.59a2 2 0 0 0 0-2.59Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>
+                  Commerce
+                </a>
+                <div class="mega-links">
+                  <a href="https://blueslag.com/development/#sh-capabilities">Shopify Experiences</a>
+                  <a href="https://blueslag.com/development/#sh-pdp-lab">PDP, Upsell &amp; Checkout</a>
+                  <a href="https://blueslag.com/development/#sh-reels">Reels &amp; Instafeed</a>
+                </div>
+              </div>
+
+              <div class="mega-group">
+                <span class="mega-head">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+                  Store Maintenance
+                </span>
+                <div class="mega-links">
+                  <a href="https://blueslag.com/#service-showcase">Speed &amp; Support</a>
+                  <a href="https://blueslag.com/#contact">Dedicated Sprints</a>
+                </div>
+              </div>
+            </div>
+
+            <aside class="mega-feature">
+              <div>
+                <div class="mega-feature-top">
+                  <h3 class="mega-feature-title">Go With Flow</h3>
+                  <svg class="mega-feature-mark" viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M37 18a14 14 0 0 0-25.4-3.6" fill="none" stroke="#0d1b33" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M11 30a14 14 0 0 0 25.4 3.6" fill="none" stroke="#024977" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M9 7.5v8h8" fill="none" stroke="#0d1b33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M39 40.5v-8h-8" fill="none" stroke="#024977" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="24" cy="24" r="4.5" fill="#06639d"/>
+                  </svg>
+                </div>
+                <p>Shopify subscriptions on any payment gateway. Subscribe &amp; Save, prepaid plans and boxes, with every renewal arriving in Shopify as a paid order.</p>
+              </div>
+              <a class="mega-feature-cta" href="https://blueslag.com/go-with-flow/">Explore Go With Flow</a>
+            </aside>
+          </div>
+
+          <div class="mega-foot">
+            <a href="https://blueslag.com/#service-showcase">All services</a>
+            <div class="mega-foot-links">
+              <a href="https://blueslag.com/creative/">Creative &amp; UGC</a>
+              <a href="https://blueslag.com/performance/">Performance Marketing</a>
+              <a href="#exp-hero">Experimentation</a>
+              <a href="https://blueslag.com/development/">Shopify Agency</a>
+              <a href="https://blueslag.com/case-studies/">Case Studies</a>
+              <a href="https://blueslag.com/team">Team</a>
+              <a href="https://blueslag.com/#results">Why Blueslag</a>
+              <a href="#exp-cta">Schedule a Call</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="https://blueslag.com/creative/">Creative &amp; UGC</a>
+      <a href="https://blueslag.com/performance/">Performance</a>
+      <a href="#exp-hero" aria-current="page">Experiment</a>
+      <a href="https://blueslag.com/development/">Shopify</a>
+      <a class="nav-mobile-only" href="https://blueslag.com/case-studies/">Case Studies</a>
+      <a class="nav-mobile-only" href="https://blueslag.com/company/">Company</a>
+      <div class="mobile-nav-actions">
+        <button type="button" class="btn" data-contact-popup-trigger aria-haspopup="dialog" aria-controls="contact-modal">Let's talk</button>
+      </div>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="nav-company-link" href="https://blueslag.com/case-studies/">Case Studies</a>
+      <a class="nav-company-link" href="https://blueslag.com/company/">Company</a>
+      <button type="button" class="btn" data-contact-popup-trigger aria-haspopup="dialog" aria-controls="contact-modal">
+        Let's talk
+        <span class="arrow"><span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></span>
+      </button>
+    </div>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navlinks">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <line class="menu-toggle-line menu-toggle-line--top" x1="4" y1="7" x2="20" y2="7" />
+        <line class="menu-toggle-line menu-toggle-line--mid" x1="4" y1="12" x2="20" y2="12" />
+        <line class="menu-toggle-line menu-toggle-line--bot" x1="4" y1="17" x2="20" y2="17" />
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-sticky-cta" aria-label="Quick contact action">
+  <button type="button" class="mobile-sticky-btn" data-contact-popup-trigger aria-haspopup="dialog" aria-controls="contact-modal">
+    <span>Let's talk</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+  </button>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const siteNav = document.querySelector('.nav');
+  const menu = document.getElementById('menuToggle');
+  const nav = document.getElementById('navlinks');
+
+  const setMenuOpen = (isOpen) => {
+    if (!menu || !nav) return;
+    nav.classList.toggle('open', isOpen);
+    menu.classList.toggle('is-open', isOpen);
+    menu.setAttribute('aria-expanded', String(isOpen));
+  };
+
+  const desktopNavQuery = window.matchMedia('(min-width: 1121px)');
+  const fineHoverQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let dropCloseTimer = 0;
+
+  const setDropOpen = (drop, isOpen) => {
+    if (!drop) return;
+    drop.classList.toggle('open', isOpen);
+    const toggle = drop.querySelector(':scope > button');
+    if (toggle) toggle.setAttribute('aria-expanded', String(isOpen));
+  };
+
+  const closeDrops = () => {
+    if (dropCloseTimer) {
+      clearTimeout(dropCloseTimer);
+      dropCloseTimer = 0;
+    }
+    if (!siteNav) return;
+    siteNav.querySelectorAll('.navdrop.open').forEach((drop) => setDropOpen(drop, false));
+  };
+
+  if (menu && nav) {
+    menu.addEventListener('click', () => setMenuOpen(!nav.classList.contains('open')));
+    nav.querySelectorAll('a, [data-contact-popup-trigger]').forEach((item) => {
+      item.addEventListener('click', () => {
+        setMenuOpen(false);
+        closeDrops();
+        if (item instanceof HTMLElement) item.blur();
+      });
+    });
+  }
+
+  document.querySelectorAll('.navdrop').forEach((drop) => {
+    const button = drop.querySelector(':scope > button');
+    const panel = drop.querySelector(':scope > .dropdown');
+    if (!button) return;
+
+    const keepOpen = () => {
+      if (!desktopNavQuery.matches || !fineHoverQuery.matches) return;
+      if (dropCloseTimer) {
+        clearTimeout(dropCloseTimer);
+        dropCloseTimer = 0;
+      }
+      setDropOpen(drop, true);
+    };
+
+    const scheduleClose = () => {
+      if (!desktopNavQuery.matches || !fineHoverQuery.matches) return;
+      if (dropCloseTimer) clearTimeout(dropCloseTimer);
+      dropCloseTimer = setTimeout(() => {
+        dropCloseTimer = 0;
+        setDropOpen(drop, false);
+      }, 220);
+    };
+
+    drop.addEventListener('pointerenter', keepOpen);
+    drop.addEventListener('pointerleave', scheduleClose);
+    if (panel) {
+      panel.addEventListener('pointerenter', keepOpen);
+      panel.addEventListener('pointerleave', scheduleClose);
+    }
+
+    button.addEventListener('click', () => {
+      const willOpen = !drop.classList.contains('open');
+      closeDrops();
+      setDropOpen(drop, willOpen);
+    });
+  });
+
+  if (siteNav) {
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !siteNav.contains(event.target)) {
+        setMenuOpen(false);
+        closeDrops();
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        closeDrops();
+      }
+    });
+  }
+
+  const progressBar = document.getElementById('progress');
+  if (progressBar) {
+    let tick = false;
+    let maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const updateMaxScroll = () => {
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    };
+    const renderProgress = () => {
+      const ratio = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      progressBar.style.transform = `scaleX(${ratio})`;
+      tick = false;
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(updateMaxScroll).observe(document.documentElement);
+    else window.addEventListener('resize', updateMaxScroll, { passive: true });
+    window.addEventListener('load', updateMaxScroll, { once: true, passive: true });
+    window.addEventListener('scroll', () => {
+      if (!tick) {
+        requestAnimationFrame(renderProgress);
+        tick = true;
+      }
+    }, { passive: true });
+    renderProgress();
+  }
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented) return;
+    const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
+    if (!link) return;
+    const hash = link.getAttribute('href');
+    if (!hash || hash === '#') return;
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+  });
+
+
+  /* bs-drawer-sync: keep header + page scroll in sync with the full-screen drawer */
+  try {
+    const dNav = document.querySelector('.nav');
+    const dDrawer = document.getElementById('navlinks');
+    if (dNav && dDrawer && typeof MutationObserver !== 'undefined') {
+      const dSync = () => {
+        const open = dDrawer.classList.contains('open');
+        dNav.classList.toggle('menu-open', open);
+        document.documentElement.classList.toggle('bs-menu-open', open);
+        if (!open) dDrawer.querySelectorAll('.navdrop.open').forEach((d) => {
+          d.classList.remove('open');
+          const b = d.querySelector(':scope > button');
+          if (b) b.setAttribute('aria-expanded', 'false');
+        });
+      };
+      new MutationObserver(dSync).observe(dDrawer, { attributes: true, attributeFilter: ['class'] });
+      window.matchMedia('(min-width: 1121px)').addEventListener('change', (e) => {
+        if (e.matches) { dDrawer.classList.remove('open'); dSync(); }
+      });
+      dSync();
+    }
+  } catch (_) {}
+})();
+</script>
+
+
+<main>
+
+  <!-- ===================================================================
+    02. HERO BANNER & INTERACTIVE SPLIT SIMULATOR (#exp-hero)
+  ==================================================================== -->
+  <style>
+  :is(#exp-page,#exp-portal) .exp-hero{
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(118px, 12vw, 152px) 0 clamp(112px, 10vw, 148px);
+    background: linear-gradient(180deg, #004775 0%, #07527e 70%, #F7F3EB 100%);
+    color: #ffffff;
+  }
+  :is(#exp-page,#exp-portal) .exp-hero:before{
+    content: '';
+    position: absolute;
+    inset: -120px -10% auto;
+    height: 620px;
+    background:
+      radial-gradient(circle at 22% 28%, rgba(88, 181, 240, .24), transparent 44%),
+      radial-gradient(circle at 82% 22%, rgba(149, 191, 71, .16), transparent 42%);
+    pointer-events: none;
+  }
+  :is(#exp-page,#exp-portal) .exp-hero:after{
+    content: '';
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 84px;
+    background: linear-gradient(180deg, rgba(247, 243, 235, 0), #F7F3EB);
+    pointer-events: none;
+  }
+  :is(#exp-page,#exp-portal) .exp-hero-grid{
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+    gap: clamp(28px, 4.4vw, 62px);
+    align-items: center;
+  }
+  :is(#exp-page,#exp-portal) .exp-hero-grid > *{
+    min-width: 0;
+  }
+  :is(#exp-page,#exp-portal) .exp-pill{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .22);
+    color: #e9f5ff;
+    font: 700 11.5px/1 'DM Sans', sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  :is(#exp-page,#exp-portal) .exp-pill svg{ width: 15px; height: 15px; fill: none; stroke: #95bf47; stroke-width: 2; }
+  :is(#exp-page,#exp-portal) .exp-hero h1{ margin: 0 0 18px; color: #ffffff; }
+  :is(#exp-page,#exp-portal) .exp-hero h1 em{
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    color: #9de1ff;
+  }
+  :is(#exp-page,#exp-portal) .exp-hero-lead{
+    max-width: 560px;
+    margin: 0 0 28px;
+    font-size: clamp(1rem, 1.25vw, 1.15rem);
+    line-height: 1.7;
+    color: rgba(235, 244, 252, .86);
+  }
+  :is(#exp-page,#exp-portal) .exp-hero-actions{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+  :is(#exp-page,#exp-portal) #exp-hero .exp-btn-primary,
+  :is(#exp-page,#exp-portal) #exp-hero .exp-btn-primary[type="button"]{
+    min-height: 50px;
+    padding: 13px 24px;
+    border: 1px solid #95bf47;
+    border-radius: 999px;
+    background: #95bf47;
+    color: #0e1e12;
+    font: 700 14.5px/1 'DM Sans', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(0, 20, 38, .26);
+    transition: transform .25s var(--ease), background .22s ease, border-color .22s ease;
+  }
+  :is(#exp-page,#exp-portal) #exp-hero .exp-btn-primary:hover,
+  :is(#exp-page,#exp-portal) #exp-hero .exp-btn-primary:focus,
+  :is(#exp-page,#exp-portal) #exp-hero .exp-btn-primary:focus-visible{
+    background: #a9d15c;
+    border-color: #a9d15c;
+    color: #0e1e12;
+    transform: translateY(-2px);
+  }
+  :is(#exp-page,#exp-portal) .exp-btn-ghost{
+    min-height: 50px;
+    padding: 13px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .28);
+    background: rgba(255, 255, 255, .08);
+    color: #ffffff;
+    font: 600 14px/1 'DM Sans', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background .2s ease, border-color .2s ease;
+  }
+  :is(#exp-page,#exp-portal) .exp-btn-ghost:hover,
+  :is(#exp-page,#exp-portal) .exp-btn-ghost:focus-visible{
+    background: rgba(255, 255, 255, .16);
+    border-color: rgba(255, 255, 255, .55);
+    color: #ffffff;
+  }
+  :is(#exp-page,#exp-portal) .exp-trust-strip{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    font-size: 13px;
+    color: rgba(235, 246, 255, .94);
+  }
+  :is(#exp-page,#exp-portal) .exp-trust-strip span{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  :is(#exp-page,#exp-portal) .exp-trust-strip svg{
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: #95bf47;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Interactive Split Test Preview Card in Hero */
+  :is(#exp-page,#exp-portal) .exp-lab{
+    position: relative;
+    border-radius: 26px;
+    padding: 24px;
+    background: linear-gradient(155deg, rgba(13, 27, 46, .95), rgba(8, 19, 34, .98));
+    border: 1px solid rgba(132, 179, 224, .28);
+    box-shadow: 0 28px 65px rgba(2, 16, 32, .38), inset 0 1px 0 rgba(255, 255, 255, .16);
+    color: #f7faff;
+  }
+  :is(#exp-page,#exp-portal) .exp-lab-head{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  :is(#exp-page,#exp-portal) .exp-lab-badge{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(101, 221, 176, .14);
+    border: 1px solid rgba(101, 221, 176, .28);
+    color: #6ee7b7;
+    font: 700 11px/1 'DM Sans', sans-serif;
+  }
+  :is(#exp-page,#exp-portal) .exp-lab-badge i{
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6ee7b7;
+  }
+  :is(#exp-page,#exp-portal) .exp-lab-switch{
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .12);
+  }
+  :is(#exp-page,#exp-portal) #exp-hero .exp-lab-btn,
+  :is(#exp-page,#exp-portal) #exp-hero .exp-lab-btn[type="button"]{
+    padding: 7px 13px;
+    min-height: 34px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(232, 240, 250, .74);
+    font: 700 12px/1 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background .22s ease, color .22s ease;
+  }
+  :is(#exp-page,#exp-portal) #exp-hero .exp-lab-btn[aria-pressed="true"]{
+    background: #025b95;
+    border: 0;
+    color: #ffffff;
+  }
+  @media (hover: hover) {
+    :is(#exp-page,#exp-portal) #exp-hero .exp-lab-btn[aria-pressed="false"]:hover{
+      background: rgba(255, 255, 255, .1);
+      color: #ffffff;
+    }
+  }
+  :is(#exp-page,#exp-portal) .exp-lab-metrics{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  :is(#exp-page,#exp-portal) .exp-lab-metric{
+    padding: 13px 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .09);
+  }
+  :is(#exp-page,#exp-portal) .exp-lab-metric small{
+    display: block;
+    font-size: 11px;
+    color: #9cb0c9;
+    margin-bottom: 4px;
+  }
+  :is(#exp-page,#exp-portal) .exp-lab-metric strong{
+    display: block;
+    font: 800 clamp(1.1rem, 1.9vw, 1.45rem)/1.15 Manrope, sans-serif;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+  }
+  :is(#exp-page,#exp-portal) .exp-lab-delta{
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #6ee7b7;
+  }
+  :is(#exp-page,#exp-portal) .exp-lab-chart{
+    padding: 14px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .08);
+  }
+  :is(#exp-page,#exp-portal) .exp-lab-chart-top{
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: #9cb0c9;
+    margin-bottom: 8px;
+  }
+  :is(#exp-page,#exp-portal) .exp-lab-chart svg{
+    display: block;
+    width: 100%;
+    height: 112px;
+  }
+  /* The switcher sets the CSS `d` property so the line and fill morph smoothly between A and B. */
+  :is(#exp-page,#exp-portal) .exp-lab-line,
+  :is(#exp-page,#exp-portal) .exp-lab-area{
+    transition: d .55s var(--ease);
+  }
+  :is(#exp-page,#exp-portal) .exp-lab-metric strong,
+  :is(#exp-page,#exp-portal) .exp-lab-delta{
+    transition: opacity .2s ease;
+  }
+  :is(#exp-page,#exp-portal) .exp-lab.is-swapping .exp-lab-metric strong,
+  :is(#exp-page,#exp-portal) .exp-lab.is-swapping .exp-lab-delta{ opacity: .35; }
+  :is(#exp-page,#exp-portal) .exp-lab-foot{
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 11.5px;
+    color: #94a8c2;
+  }
+
+  @media (max-width: 960px) {
+    :is(#exp-page,#exp-portal) .exp-hero-grid{ grid-template-columns: 1fr; }
+    :is(#exp-page,#exp-portal) .exp-lab{ max-width: 620px; }
+  }
+  @media (max-width: 600px) {
+    :is(#exp-page,#exp-portal) .exp-hero{ padding-top: 106px; }
+    :is(#exp-page,#exp-portal) .exp-hero-actions > *{ flex: 1 1 100%; justify-content: center; }
+    :is(#exp-page,#exp-portal) .exp-trust-strip{ flex-direction: column; gap: 8px; }
+    :is(#exp-page,#exp-portal) .exp-lab{ padding: 16px; border-radius: 20px; }
+    :is(#exp-page,#exp-portal) .exp-lab-head{ gap: 10px; }
+    :is(#exp-page,#exp-portal) .exp-lab-switch{ width: 100%; }
+    :is(#exp-page,#exp-portal) #exp-hero .exp-lab-btn,
+    :is(#exp-page,#exp-portal) #exp-hero .exp-lab-btn[type="button"]{ flex: 1; min-height: 40px; }
+    /* Compact metric rows: label and value on one line, delta underneath. */
+    :is(#exp-page,#exp-portal) .exp-lab-metrics{ grid-template-columns: 1fr; gap: 8px; }
+    :is(#exp-page,#exp-portal) .exp-lab-metric{
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      column-gap: 10px;
+      padding: 11px 12px;
+    }
+    :is(#exp-page,#exp-portal) .exp-lab-metric small{ margin: 0; }
+    :is(#exp-page,#exp-portal) .exp-lab-delta{ grid-column: 1 / -1; margin-top: 2px; }
+    :is(#exp-page,#exp-portal) .exp-lab-chart svg{ height: 96px; }
+    :is(#exp-page,#exp-portal) .exp-lab-foot{ flex-direction: column; align-items: flex-start; gap: 4px; }
+  }
+  </style>
+
+  <section class="exp-hero" id="exp-hero" aria-labelledby="exp-hero-title">
+    <div class="wrap exp-hero-grid">
+      <div>
+        <span class="exp-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5.5L5.2 17a2.5 2.5 0 0 0 2.2 3.7h9.2a2.5 2.5 0 0 0 2.2-3.7L14 8.5V3"/></svg>
+          Shopify CRO &amp; Experimentation
+        </span>
+        <h1 id="exp-hero-title">Turn existing store traffic into <em>compounding</em> revenue.</h1>
+        <p class="exp-hero-lead">Paid clicks get costlier every quarter. We pair behavioral research, structured 50/50 split experiments, and native Shopify Liquid engineering to lift conversion rate, average order value, and checkout completion—without slowing your storefront.</p>
+        <div class="exp-hero-actions">
+          <button type="button" class="exp-btn-primary" data-contact-popup-trigger data-service="Conversion Rate Optimization" aria-haspopup="dialog" aria-controls="contact-modal">
+            Request Free CRO Audit
+            <span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+          </button>
+          <a class="exp-btn-ghost" href="#ab-testing">See sample experiments</a>
+        </div>
+        <div class="exp-trust-strip">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>225 Verified Shopify Reviews (5.0/5)</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Zero-Flicker Native Liquid Builds</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>95%+ Statistical Confidence Thresholds</span>
+        </div>
+      </div>
+
+      <div class="exp-lab" aria-label="Interactive split test uplift example">
+        <div class="exp-lab-head">
+          <span class="exp-lab-badge"><i></i>Sample Test Model · PDP</span>
+          <div class="exp-lab-switch" role="group" aria-label="Switch experiment version">
+            <button type="button" class="exp-lab-btn" data-hero-variant="control" aria-pressed="false">Control (A)</button>
+            <button type="button" class="exp-lab-btn" data-hero-variant="variant" aria-pressed="true">Variant (B)</button>
+          </div>
+        </div>
+        <div class="exp-lab-metrics">
+          <div class="exp-lab-metric">
+            <small>Session Conversion</small>
+            <strong data-lab-cvr>3.42%</strong>
+            <span class="exp-lab-delta" data-lab-cvr-delta>+31.5% illustrative lift</span>
+          </div>
+          <div class="exp-lab-metric">
+            <small>Add-to-Cart Rate</small>
+            <strong data-lab-atc>11.8%</strong>
+            <span class="exp-lab-delta" data-lab-atc-delta>+2.7 pts ATC gain</span>
+          </div>
+          <div class="exp-lab-metric">
+            <small>Sample Confidence</small>
+            <strong data-lab-conf>98.4%</strong>
+            <span class="exp-lab-delta" data-lab-conf-delta>Winner threshold met</span>
+          </div>
+        </div>
+        <div class="exp-lab-chart">
+          <div class="exp-lab-chart-top">
+            <span data-lab-scenario>Variant B: Scannable benefit bar, trust proof &amp; sticky mobile ATC</span>
+            <strong data-lab-tag>Illustrative Win</strong>
+          </div>
+          <svg viewBox="0 0 420 112" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="expHeroGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#76aaff" stop-opacity=".35"/>
+                <stop offset="100%" stop-color="#76aaff" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M10 22H410 M10 52H410 M10 82H410" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 4" fill="none"/>
+            <path id="expHeroArea" class="exp-lab-area" d="M10 92 L70 78 135 68 205 52 275 39 345 25 410 14 V102 H10 Z" fill="url(#expHeroGrad)"/>
+            <path id="expHeroControl" d="M10 92 L70 86 135 84 205 79 275 76 345 72 410 69" stroke="rgba(255,255,255,.32)" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+            <path id="expHeroLine" class="exp-lab-line" d="M10 92 L70 78 135 68 205 52 275 39 345 25 410 14" stroke="#95bf47" stroke-width="3" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="exp-lab-foot">
+          <span>Illustrative Shopify D2C model — targets set from your GA4 baseline</span>
+          <span>50/50 Native Liquid Split</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================================================================
+    03. A/B & MULTIVARIATE TESTING ENGINE (#ab-testing)
+  ==================================================================== -->
+  <style>
+  :is(#exp-page,#exp-portal) .exp-ab-section{
+    position: relative;
+    z-index: 2;
+    isolation: isolate;
+    background: var(--paper);
+  }
+  :is(#exp-page,#exp-portal) .exp-ab-shell{
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    gap: 28px;
+    align-items: start;
+  }
+  :is(#exp-page,#exp-portal) .exp-ab-shell > *,
+  :is(#exp-page,#exp-portal) .exp-ab-board-head > *,
+  :is(#exp-page,#exp-portal) .exp-ab-card{
+    min-width: 0;
+  }
+  :is(#exp-page,#exp-portal) .exp-ab-tabs{
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+  }
+  :is(#exp-page,#exp-portal) #ab-testing .exp-ab-tab,
+  :is(#exp-page,#exp-portal) #ab-testing .exp-ab-tab[type="button"]{
+    width: 100%;
+    min-width: 0;
+    padding: 20px 22px;
+    border: 1px solid #e2dad0;
+    border-radius: 20px;
+    background: #FFFDF9;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    display: grid;
+    gap: 6px;
+    transition: border-color .25s ease, box-shadow .25s ease, transform .25s var(--ease), background .25s ease;
+  }
+  :is(#exp-page,#exp-portal) #ab-testing .exp-ab-tab:focus-visible,
+  :is(#exp-page,#exp-portal) #ab-testing .exp-ab-tab[aria-pressed="true"]{
+    background: #ffffff;
+    border-color: var(--blue);
+    box-shadow: 0 16px 36px rgba(2, 73, 119, .1);
+    transform: translateY(-2px);
+    color: var(--ink);
+  }
+  :is(#exp-page,#exp-portal) .exp-ab-tab-top{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  :is(#exp-page,#exp-portal) .exp-ab-kicker{
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #025b95;
+  }
+  :is(#exp-page,#exp-portal) .exp-ab-win{
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(149, 191, 71, .16);
+    color: #3f6d1b;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  :is(#exp-page,#exp-portal) .exp-ab-tab h3{ margin: 0; font-size: 19px; color: var(--ink); }
+  :is(#exp-page,#exp-portal) .exp-ab-tab p{ margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+
+  :is(#exp-page,#exp-portal) .exp-ab-board{
+    padding: clamp(22px, 3vw, 32px);
+    border-radius: 26px;
+    background: #ffffff;
+    border: 1px solid #e2dad0;
+    box-shadow: 0 20px 52px rgba(15, 27, 45, .07);
+    display: grid;
+    gap: 20px;
+  }
+  :is(#exp-page,#exp-portal) .exp-ab-board-head{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #ece5da;
+  }
+  :is(#exp-page,#exp-portal) .exp-ab-board-head h3{ margin: 4px 0 0; font-size: clamp(1.25rem, 2vw, 1.55rem); }
+  :is(#exp-page,#exp-portal) .exp-ab-hypothesis{
+    padding: 15px 17px;
+    border-radius: 14px;
+    background: #f5f9fc;
+    border-left: 3px solid var(--blue);
+    font-size: 14px;
+    line-height: 1.55;
+    color: #203142;
+  }
+  :is(#exp-page,#exp-portal) .exp-ab-compare{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  :is(#exp-page,#exp-portal) .exp-ab-card{
+    padding: 18px;
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+    background: #f9fafb;
+    display: grid;
+    gap: 10px;
+  }
+  :is(#exp-page,#exp-portal) .exp-ab-card--winner{
+    background: linear-gradient(155deg, #f3fbef 0%, #f8fcff 100%);
+    border-color: rgba(2, 91, 149, .34);
+  }
+  :is(#exp-page,#exp-portal) .exp-ab-card-label{
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: #5b6a7a;
+  }
+  :is(#exp-page,#exp-portal) .exp-ab-card--winner .exp-ab-card-label{ color: #025b95; }
+  :is(#exp-page,#exp-portal) .exp-ab-wire{
+    padding: 12px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    display: grid;
+    gap: 7px;
+  }
+  :is(#exp-page,#exp-portal) .exp-wire-bar{ height: 8px; border-radius: 4px; background: #dfe5ed; }
+  :is(#exp-page,#exp-portal) .exp-wire-cta{
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #cbd5e1;
+    color: #334155;
+    font: 700 11px/1 'DM Sans', sans-serif;
+    text-align: center;
+  }
+  :is(#exp-page,#exp-portal) .exp-ab-card--winner .exp-wire-cta{
+    background: #025b95;
+    color: #ffffff;
+  }
+  :is(#exp-page,#exp-portal) .exp-ab-specs{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding-top: 6px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  :is(#exp-page,#exp-portal) .exp-ab-specs strong{ color: var(--ink); }
+  :is(#exp-page,#exp-portal) .exp-ab-note{ margin: 0; font-size: 13px; color: var(--muted); }
+  :is(#exp-page,#exp-portal) .exp-ab-card--winner .exp-ab-note{ color: #1e3548; }
+  :is(#exp-page,#exp-portal) .exp-ab-board.is-swapping .exp-ab-hypothesis,
+  :is(#exp-page,#exp-portal) .exp-ab-board.is-swapping .exp-ab-compare{ opacity: .4; }
+  :is(#exp-page,#exp-portal) .exp-ab-hypothesis,
+  :is(#exp-page,#exp-portal) .exp-ab-compare{ transition: opacity .18s ease; }
+
+  @media (hover: hover) {
+    :is(#exp-page,#exp-portal) #ab-testing .exp-ab-tab:hover{
+      border-color: rgba(2, 91, 149, .45);
+      box-shadow: 0 12px 28px rgba(2, 73, 119, .08);
+      transform: translateY(-2px);
+    }
+  }
+
+  @media (max-width: 960px) {
+    :is(#exp-page,#exp-portal) .exp-ab-shell{ grid-template-columns: 1fr; gap: 18px; }
+    /* Swipeable tab row so the board below stays in view when switching tests. */
+    :is(#exp-page,#exp-portal) .exp-ab-tabs{
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(250px, 80%);
+      gap: 10px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 18px;
+      margin-inline: -18px;
+      padding: 4px 18px 14px;
+      scrollbar-width: none;
+    }
+    :is(#exp-page,#exp-portal) .exp-ab-tabs::-webkit-scrollbar{ display: none; }
+    :is(#exp-page,#exp-portal) #ab-testing .exp-ab-tab,
+    :is(#exp-page,#exp-portal) #ab-testing .exp-ab-tab[type="button"]{
+      scroll-snap-align: start;
+      padding: 16px 18px;
+      align-content: start;
+    }
+    :is(#exp-page,#exp-portal) #ab-testing .exp-ab-tab[aria-pressed="true"]{ transform: none; box-shadow: 0 8px 20px rgba(2, 73, 119, .1); }
+    :is(#exp-page,#exp-portal) .exp-ab-tab h3{ font-size: 17px; }
+  }
+  @media (max-width: 600px) {
+    :is(#exp-page,#exp-portal) .exp-ab-compare{ grid-template-columns: 1fr; }
+    :is(#exp-page,#exp-portal) .exp-ab-board{ gap: 16px; border-radius: 20px; }
+    :is(#exp-page,#exp-portal) .exp-ab-board-head{ flex-direction: column; gap: 10px; }
+    :is(#exp-page,#exp-portal) .exp-ab-tab-top{ flex-wrap: wrap; gap: 6px; }
+  }
+  </style>
+
+  <section class="section exp-ab-section" id="ab-testing" aria-labelledby="ab-testing-title">
+    <div class="wrap">
+      <div class="section-intro center exp-reveal">
+        <span class="eyebrow kicker">A/B &amp; MULTIVARIATE TESTING</span>
+        <h2 id="ab-testing-title">Every storefront change validated before full rollout.</h2>
+        <p class="lead">Instead of gambling on costly full-theme redesigns, we ship focused Shopify Liquid variants into clean 50/50 split tests and promote only what proves revenue per session.</p>
+      </div>
+
+      <div class="exp-ab-shell">
+        <div class="exp-ab-tabs" role="group" aria-label="Experiment scenarios">
+          <button type="button" class="exp-ab-tab" data-ab-case="pdp" aria-pressed="true">
+            <div class="exp-ab-tab-top">
+              <span class="exp-ab-kicker">Test 01 · Product Page</span>
+              <span class="exp-ab-win">PDP · Conversion</span>
+            </div>
+            <h3>Above-the-Fold Value &amp; Proof Hierarchy</h3>
+            <p>Surfacing star rating count, outcome bullets, delivery ETA, and a sticky mobile CTA right beside price.</p>
+          </button>
+
+          <button type="button" class="exp-ab-tab" data-ab-case="cart" aria-pressed="false">
+            <div class="exp-ab-tab-top">
+              <span class="exp-ab-kicker">Test 02 · Cart Drawer</span>
+              <span class="exp-ab-win">Cart · AOV Lift</span>
+            </div>
+            <h3>Slide-Out Cart Shipping Meter &amp; Upsells</h3>
+            <p>Replacing disruptive /cart redirects with an AJAX shipping progress bar and single-tap complementary add-ons.</p>
+          </button>
+
+          <button type="button" class="exp-ab-tab" data-ab-case="collection" aria-pressed="false">
+            <div class="exp-ab-tab-top">
+              <span class="exp-ab-kicker">Test 03 · Collection Discovery</span>
+              <span class="exp-ab-win">PLP · Discovery</span>
+            </div>
+            <h3>Outcome Filter Pills &amp; Quick-Add Cards</h3>
+            <p>Replacing buried filter menus with tap-friendly benefit chips, bestseller tags, and instant swatch selection.</p>
+          </button>
+        </div>
+
+        <div class="exp-ab-board" aria-live="polite">
+          <div class="exp-ab-board-head">
+            <div>
+              <span class="exp-ab-kicker" data-ab-category>Product Page Experiment</span>
+              <h3 data-ab-title>Above-the-Fold Value &amp; Proof Hierarchy</h3>
+            </div>
+            <span class="exp-ab-win" data-ab-outcome>Primary Goal: Add-to-Cart Rate</span>
+          </div>
+
+          <div class="exp-ab-hypothesis">
+            <strong>Hypothesis:</strong> <span data-ab-hypothesis>Shoppers arriving from Meta ads decide within 5 seconds. Moving verified review counts, scannable outcome bullets, and a clear delivery timeline above the ATC button cuts hesitation.</span>
+          </div>
+
+          <div class="exp-ab-compare">
+            <div class="exp-ab-card">
+              <span class="exp-ab-card-label">Variant A · Control</span>
+              <div class="exp-ab-wire">
+                <div class="exp-wire-bar" style="width:72%"></div>
+                <div class="exp-wire-bar" style="width:45%"></div>
+                <div class="exp-wire-bar" style="width:88%;height:26px"></div>
+                <div class="exp-wire-cta" data-ab-ctrl-cta>Plain Add to Cart</div>
+              </div>
+              <p class="exp-ab-note" data-ab-ctrl-note>Long paragraph copy above button; social proof buried below fold.</p>
+            </div>
+
+            <div class="exp-ab-card exp-ab-card--winner">
+              <span class="exp-ab-card-label">Variant B · Tested Experience</span>
+              <div class="exp-ab-wire">
+                <div class="exp-wire-bar" style="width:55%;background:#95bf47"></div>
+                <div class="exp-wire-bar" style="width:92%;background:#bfd8eb"></div>
+                <div class="exp-wire-bar" style="width:80%;background:#dce8f2"></div>
+                <div class="exp-wire-cta" data-ab-var-cta>Sticky ATC + Benefit Badges</div>
+              </div>
+              <p class="exp-ab-note" data-ab-var-note>Scannable 3-bullet benefit bar, rating pill beside price, and persistent mobile CTA.</p>
+            </div>
+          </div>
+
+          <div class="exp-ab-specs">
+            <span>Guardrail: <strong data-ab-guardrail>Return rate &amp; page LCP &lt; 2.1s</strong></span>
+            <span>Traffic Allocation: <strong>50% / 50% Server-Safe Split</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================================================================
+    04. CRO AUDITS & BEHAVIORAL DIAGNOSTICS (#cro-audits)
+  ==================================================================== -->
+  <style>
+  :is(#exp-page,#exp-portal) .exp-audits-section{
+    background: linear-gradient(180deg, var(--paper) 0%, #FFFDF9 50%, var(--paper) 100%);
+  }
+  :is(#exp-page,#exp-portal) .exp-audit-grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 26px;
+  }
+  :is(#exp-page,#exp-portal) .exp-audit-card{
+    padding: 28px;
+    border-radius: 22px;
+    background: #ffffff;
+    border: 1px solid #e4ddd3;
+    box-shadow: 0 12px 32px rgba(15, 27, 45, .04);
+    display: grid;
+    gap: 10px;
+    transition: transform .3s var(--ease), border-color .25s ease, box-shadow .3s ease;
+  }
+  @media (hover: hover) {
+    :is(#exp-page,#exp-portal) .exp-audit-card:hover{
+      transform: translateY(-4px);
+      border-color: rgba(2, 91, 149, .3);
+      box-shadow: 0 20px 44px rgba(15, 27, 45, .08);
+    }
+  }
+  :is(#exp-page,#exp-portal) .exp-audit-num{
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    font: 800 12px/1 'DM Sans', sans-serif;
+    letter-spacing: .12em;
+    color: #025b95;
+  }
+  :is(#exp-page,#exp-portal) .exp-audit-icon{
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #e8f3fa;
+    color: #024977;
+    display: grid;
+    place-items: center;
+  }
+  :is(#exp-page,#exp-portal) .exp-audit-icon svg{
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  :is(#exp-page,#exp-portal) .exp-audit-card h3{ margin: 4px 0 0; }
+  :is(#exp-page,#exp-portal) .exp-audit-card p{ margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.62; }
+  :is(#exp-page,#exp-portal) .exp-pie-bar{
+    padding: 24px 28px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #0d1d31 0%, #024977 100%);
+    color: #ffffff;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) auto;
+    gap: 20px;
+    align-items: center;
+  }
+  :is(#exp-page,#exp-portal) .exp-pie-bar h3{ margin: 0 0 6px; color: #ffffff; }
+  :is(#exp-page,#exp-portal) .exp-pie-bar p{ margin: 0; font-size: 14px; color: rgba(226, 240, 250, .82); }
+  :is(#exp-page,#exp-portal) #cro-audits .exp-pie-cta,
+  :is(#exp-page,#exp-portal) #cro-audits .exp-pie-cta[type="button"]{
+    min-height: 48px;
+    padding: 12px 22px;
+    border: 1px solid #95bf47;
+    border-radius: 999px;
+    background: #95bf47;
+    color: #0d1d10;
+    font: 700 14px/1 'DM Sans', sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  :is(#exp-page,#exp-portal) #cro-audits .exp-pie-cta:hover,
+  :is(#exp-page,#exp-portal) #cro-audits .exp-pie-cta:focus,
+  :is(#exp-page,#exp-portal) #cro-audits .exp-pie-cta:focus-visible{
+    background: #a9d15c;
+    border-color: #a9d15c;
+    color: #0d1d10;
+  }
+
+  @media (max-width: 760px) {
+    :is(#exp-page,#exp-portal) .exp-audit-grid{ grid-template-columns: 1fr; }
+    :is(#exp-page,#exp-portal) .exp-pie-bar{ grid-template-columns: 1fr; padding: 22px 20px; }
+  }
+  </style>
+
+  <section class="section exp-audits-section" id="cro-audits" aria-labelledby="cro-audits-title">
+    <div class="wrap">
+      <div class="section-intro center exp-reveal">
+        <span class="eyebrow kicker">DEEP CRO AUDITS</span>
+        <h2 id="cro-audits-title">Pinpointing exactly where high-intent shoppers drop off.</h2>
+        <p class="lead">Before writing a single line of test code, we audit funnel telemetry, real session replays, theme speed, and buyer objections to build an ordered revenue backlog.</p>
+      </div>
+
+      <div class="exp-audit-grid">
+        <article class="exp-audit-card exp-reveal">
+          <div class="exp-audit-num">
+            <span>01 / FUNNEL DIAGNOSTICS</span>
+            <span class="exp-audit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18V9m6 9V5m6 13v-7m6 7v-4"/></svg></span>
+          </div>
+          <h3>GA4 &amp; Shopify Funnel Telemetry</h3>
+          <p>Step-by-step leakage mapping across landing page, product view, cart drawer open, shipping step, and order completed—segmented by Meta/Google source, device, and buyer type.</p>
+        </article>
+
+        <article class="exp-audit-card exp-reveal">
+          <div class="exp-audit-num">
+            <span>02 / BEHAVIORAL RESEARCH</span>
+            <span class="exp-audit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+          </div>
+          <h3>Heatmaps, Scroll Depth &amp; Rage-Click Traces</h3>
+          <p>Reviewing Clarity and Hotjar behavior traces to expose ignored blocks, dead clicks on static images, mobile thumb-zone blind spots, and variant-selector confusion.</p>
+        </article>
+
+        <article class="exp-audit-card exp-reveal">
+          <div class="exp-audit-num">
+            <span>03 / TECHNICAL SPEED</span>
+            <span class="exp-audit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-12h-7l0-8Z"/></svg></span>
+          </div>
+          <h3>Core Web Vitals &amp; Liquid Bloat Removal</h3>
+          <p>Eliminating blocking third-party app scripts, unoptimized image payloads, render delays, and layout shifts (CLS) so sluggish loads never waste paid ad clicks.</p>
+        </article>
+
+        <article class="exp-audit-card exp-reveal">
+          <div class="exp-audit-num">
+            <span>04 / VOICE OF CUSTOMER</span>
+            <span class="exp-audit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></span>
+          </div>
+          <h3>Objection Mining &amp; Post-Purchase Clarity</h3>
+          <p>Turning customer support transcripts, Shopify review phrasing, and survey responses into clear sizing, shipping-ETA, and guarantee blocks right inside your buy box.</p>
+        </article>
+      </div>
+
+      <div class="exp-pie-bar exp-reveal">
+        <div>
+          <h3>Get a 40+ Point Shopify CRO Audit Roadmap</h3>
+          <p>Every leak scored by Potential × Importance × Ease—delivered with quick fixes, Loom walkthroughs, and test-ready UX wireframes.</p>
+        </div>
+        <button type="button" class="exp-pie-cta" data-contact-popup-trigger data-service="Conversion Rate Optimization" aria-haspopup="dialog" aria-controls="contact-modal">
+          Request Audit Roadmap →
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================================================================
+    05. CHECKOUT & CART OPTIMIZATION (#checkout-optimization)
+  ==================================================================== -->
+  <style>
+  :is(#exp-page,#exp-portal) .exp-checkout-section{ background: var(--paper); }
+  :is(#exp-page,#exp-portal) .exp-checkout-grid{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  :is(#exp-page,#exp-portal) .exp-chk-card{
+    padding: 28px;
+    border-radius: 24px;
+    background: #0d1624;
+    border: 1px solid rgba(118, 170, 255, .24);
+    color: #f7faff;
+    box-shadow: 0 20px 48px rgba(10, 18, 32, .16);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  :is(#exp-page,#exp-portal) .exp-chk-tag{
+    align-self: flex-start;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(149, 191, 71, .16);
+    color: #9be052;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+  :is(#exp-page,#exp-portal) .exp-chk-card h3{ color: #ffffff; margin: 2px 0 0; }
+  :is(#exp-page,#exp-portal) .exp-chk-card p{ color: rgba(218, 228, 242, .8); font-size: 14px; line-height: 1.6; margin: 0; }
+  :is(#exp-page,#exp-portal) .exp-chk-list{
+    margin: auto 0 0;
+    padding: 14px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    font-size: 13px;
+    color: #d6e4f5;
+  }
+  :is(#exp-page,#exp-portal) .exp-chk-list li{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  :is(#exp-page,#exp-portal) .exp-chk-list svg{
+    width: 15px;
+    height: 15px;
+    flex: none;
+    fill: none;
+    stroke: #95bf47;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (max-width: 960px) {
+    :is(#exp-page,#exp-portal) .exp-checkout-grid{ grid-template-columns: 1fr; }
+  }
+  </style>
+
+  <section class="section exp-checkout-section" id="checkout-optimization" aria-labelledby="checkout-opt-title">
+    <div class="wrap">
+      <div class="section-intro center exp-reveal">
+        <span class="eyebrow kicker">CHECKOUT &amp; CART FLOW</span>
+        <h2 id="checkout-opt-title">Closing the final gap between Cart and Order Completed.</h2>
+        <p class="lead">Removing surprise shipping costs, address friction, and payment drop-offs across AJAX Cart Drawers and Shopify Checkout Extensibility.</p>
+      </div>
+
+      <div class="exp-checkout-grid">
+        <article class="exp-chk-card exp-reveal">
+          <span class="exp-chk-tag">PRE-CHECKOUT</span>
+          <h3>Frictionless AJAX Cart Drawer</h3>
+          <p>Zero page reloads between clicking Add to Cart and reaching payment—paired with transparent delivery dates and threshold progress incentives.</p>
+          <ul class="exp-chk-list">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Dynamic free shipping &amp; tier rewards</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1-click relevant cart cross-sells</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Inline discount code clarity</li>
+          </ul>
+        </article>
+
+        <article class="exp-chk-card exp-reveal">
+          <span class="exp-chk-tag">CHECKOUT UX</span>
+          <h3>Shopify Checkout Extensibility</h3>
+          <p>Clean form choreography built for mobile thumbs: instant PIN-code autofill, COD vs Prepaid trust clarity, and native express wallets.</p>
+          <ul class="exp-chk-list">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Shop Pay, UPI &amp; express checkouts</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Transparent shipping &amp; return reassurance</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Inline validation with zero form resets</li>
+          </ul>
+        </article>
+
+        <article class="exp-chk-card exp-reveal">
+          <span class="exp-chk-tag">POST-PURCHASE</span>
+          <h3>Order Protection &amp; 1-Click Upsells</h3>
+          <p>Maximize contribution margin per customer order right on the confirmation flow without risking primary checkout abandonment.</p>
+          <ul class="exp-chk-list">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Risk-free post-checkout add-on offers</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Repeat order &amp; refill subscription hooks</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Automated Thank-You confirmation flows</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================================================================
+    06. 4-WEEK SPRINT METHODOLOGY & VERIFIED PROOF (#process)
+  ==================================================================== -->
+  <style>
+  :is(#exp-page,#exp-portal) .exp-process-grid{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 52px;
+  }
+  :is(#exp-page,#exp-portal) .exp-step{
+    padding: 24px 20px;
+    border-radius: 20px;
+    background: #FFFDF9;
+    border: 1px solid #e4ddd3;
+    display: grid;
+    gap: 10px;
+  }
+  :is(#exp-page,#exp-portal) .exp-step span{
+    font: 800 11.5px/1 'DM Sans', sans-serif;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+  :is(#exp-page,#exp-portal) .exp-step h3{ margin: 0; font-size: 18px; }
+  :is(#exp-page,#exp-portal) .exp-step p{ margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+
+  :is(#exp-page,#exp-portal) .exp-quote-box{
+    padding: clamp(32px, 5vw, 60px);
+    border-radius: 28px;
+    background: #141c28;
+    color: #ffffff;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr);
+    gap: 32px;
+    align-items: center;
+  }
+  :is(#exp-page,#exp-portal) .exp-quote-box blockquote{
+    margin: 14px 0 18px;
+    font: 600 clamp(1.25rem, 2.2vw, 1.95rem)/1.35 Manrope, sans-serif;
+    letter-spacing: -.03em;
+  }
+  :is(#exp-page,#exp-portal) .exp-quote-meta{
+    font-size: 13.5px;
+    color: rgba(220, 232, 245, .82);
+  }
+  :is(#exp-page,#exp-portal) .exp-stat-box{
+    padding: 24px;
+    border-radius: 20px;
+    background: radial-gradient(circle at 30% 25%, #025b95, #014876);
+    text-align: center;
+    display: grid;
+    gap: 6px;
+  }
+  :is(#exp-page,#exp-portal) .exp-stat-box strong{
+    font: 800 clamp(2rem, 3.6vw, 3rem)/1 Manrope, sans-serif;
+    letter-spacing: -.04em;
+    color: #ffffff;
+  }
+  :is(#exp-page,#exp-portal) .exp-stat-box span{
+    font-size: 13px;
+    color: #dcefff;
+  }
+
+  @media (max-width: 960px) {
+    :is(#exp-page,#exp-portal) .exp-process-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    :is(#exp-page,#exp-portal) .exp-quote-box{ grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    :is(#exp-page,#exp-portal) .exp-process-grid{ grid-template-columns: 1fr; }
+  }
+  </style>
+
+  <section class="section" id="process" aria-labelledby="exp-process-title">
+    <div class="wrap">
+      <div class="section-intro center exp-reveal">
+        <span class="eyebrow kicker">HOW WE WORK</span>
+        <h2 id="exp-process-title">From insight to deployed Liquid win in repeatable sprints.</h2>
+        <p class="lead">A disciplined 4-week testing rhythm engineered around your storefront traffic—with zero heavy third-party overlays.</p>
+      </div>
+
+      <div class="exp-process-grid">
+        <article class="exp-step exp-reveal">
+          <span>Week 01</span>
+          <h3>Research &amp; Audit</h3>
+          <p>GA4 funnel leaks, session heatmaps, customer objections, and a prioritized test backlog.</p>
+        </article>
+        <article class="exp-step exp-reveal">
+          <span>Week 02</span>
+          <h3>UX &amp; Liquid Build</h3>
+          <p>Mobile-first Figma variants built cleanly in native Shopify Liquid, CSS, and lightweight JS.</p>
+        </article>
+        <article class="exp-step exp-reveal">
+          <span>Week 03</span>
+          <h3>Controlled Split Run</h3>
+          <p>Cross-device QA on iOS/Android with clean 50/50 split monitoring inside GA4.</p>
+        </article>
+        <article class="exp-step exp-reveal">
+          <span>Week 04</span>
+          <h3>Rollout &amp; Compound</h3>
+          <p>Promote statistically validated winners natively into production and queue the next test.</p>
+        </article>
+      </div>
+
+      <div class="exp-quote-box exp-reveal">
+        <div>
+          <span class="eyebrow" style="color:#95bf47">VERIFIED CLIENT FEEDBACK · SHOPIFY PARTNER DIRECTORY</span>
+          <blockquote>“I initially hired Blueslag for CRO (Conversion Rate Optimization) services, and they delivered outstanding results. Impressed by their expertise and professionalism, I later entrusted them with my social media marketing as well.”</blockquote>
+          <div class="exp-quote-meta">— Celebrity Watches · Verified 5.0/5 Quality of Work &amp; Communication</div>
+        </div>
+        <div class="exp-stat-box">
+          <strong>225</strong>
+          <span>Verified Shopify Partner Client Reviews (5.0/5)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================================================================
+    07. BOTTOM CTA, CONTACT POPUP MODAL & FOOTER (#contact-modal)
+  ==================================================================== -->
+  <style>
+  :is(#exp-page,#exp-portal) .exp-cta{
+    padding: clamp(76px, 7vw, 114px) 0 var(--section-flow-space);
+    text-align: center;
+  }
+  :is(#exp-page,#exp-portal) .exp-cta h2{ max-width: 780px; margin: 14px auto 18px; }
+  :is(#exp-page,#exp-portal) .exp-cta p{ max-width: 560px; margin: 0 auto 28px; color: var(--muted); }
+  :is(#exp-page,#exp-portal) #exp-cta .exp-cta-btn,
+  :is(#exp-page,#exp-portal) #exp-cta .exp-cta-btn[type="button"]{
+    min-height: 52px;
+    padding: 14px 26px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #ffffff;
+    font: 700 15px/1 'DM Sans', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 14px 32px rgba(2, 91, 149, .24);
+    transition: transform .25s var(--ease), background .22s ease;
+  }
+  :is(#exp-page,#exp-portal) #exp-cta .exp-cta-btn:hover,
+  :is(#exp-page,#exp-portal) #exp-cta .exp-cta-btn:focus,
+  :is(#exp-page,#exp-portal) #exp-cta .exp-cta-btn:focus-visible{
+    background: #014876;
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+  :is(#exp-page,#exp-portal) .exp-cta-actions{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  :is(#exp-page,#exp-portal) .exp-cta-link{
+    min-height: 52px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(2, 91, 149, .24);
+    background: #ffffff;
+    color: #024977;
+    font: 700 14.5px/1 'DM Sans', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color .22s ease, background .22s ease, color .22s ease, transform .25s var(--ease);
+  }
+  :is(#exp-page,#exp-portal) .exp-cta-link:hover,
+  :is(#exp-page,#exp-portal) .exp-cta-link:focus-visible{
+    border-color: var(--blue);
+    background: #eef6fc;
+    color: #013c63;
+    transform: translateY(-2px);
+  }
+
+  /* Contact Modal & Form Styles (Matching Homepage) */
+  :is(#exp-page,#exp-portal) .contact-modal{
+    position: fixed;
+    inset: 0;
+    z-index: 260;
+    display: grid;
+    place-items: center;
+    padding: 20px 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: rgba(0, 31, 51, .62);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity .25s ease;
+  }
+  :is(#exp-page,#exp-portal) .contact-modal[hidden]{ display: none; }
+  :is(#exp-page,#exp-portal) .contact-modal.is-open{ opacity: 1; }
+  :is(#exp-page,#exp-portal) .contact-form-shell{
+    position: relative;
+    width: min(100%, 560px);
+    padding: clamp(24px, 3vw, 38px);
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 28px;
+    background: rgba(255, 255, 255, .98);
+    color: var(--ink);
+    box-shadow: 0 24px 70px rgba(0, 35, 61, .24);
+    margin: auto;
+    transform: translateY(14px) scale(.98);
+    transition: transform .28s var(--ease);
+  }
+  :is(#exp-page,#exp-portal) .contact-modal.is-open .contact-form-shell{ transform: translateY(0) scale(1); }
+  :is(#exp-page,#exp-portal) .contact-modal-close{
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 3;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid #d7e4ec;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  :is(#exp-page,#exp-portal) #contact-modal .contact-modal-close:hover,
+  :is(#exp-page,#exp-portal) #contact-modal .contact-modal-close:focus{
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  :is(#exp-page,#exp-portal) .contact-form-heading{ margin: 0 0 8px; padding-right: 46px; font-size: clamp(1.5rem, 2.3vw, 2.1rem); }
+  :is(#exp-page,#exp-portal) .contact-form-intro{ margin: 0 0 22px; color: #5e6c75; font-size: 14px; line-height: 1.55; }
+  :is(#exp-page,#exp-portal) .contact-form{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  :is(#exp-page,#exp-portal) .contact-field{ display: grid; gap: 6px; min-width: 0; }
+  :is(#exp-page,#exp-portal) .contact-field-wide{ grid-column: 1 / -1; }
+  :is(#exp-page,#exp-portal) .contact-field label{ font-size: 11px; font-weight: 800; letter-spacing: .04em; color: #4b473e; }
+  :is(#exp-page,#exp-portal) .contact-field input,
+  :is(#exp-page,#exp-portal) .contact-field select{
+    width: 100%;
+    height: 50px;
+    border: 1px solid #c5d8e4;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+    font: 500 14px/1.45 'DM Sans', sans-serif;
+    padding: 0 14px;
+  }
+  :is(#exp-page,#exp-portal) .contact-honeypot{ position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  :is(#exp-page,#exp-portal) .contact-field.is-invalid input,
+  :is(#exp-page,#exp-portal) .contact-field.is-invalid select{ border-color: #d92d20; box-shadow: 0 0 0 3px rgba(217, 45, 32, .12); }
+  :is(#exp-page,#exp-portal) .contact-field-error{ display: none; font-size: 12px; font-weight: 600; color: #b42318; }
+  :is(#exp-page,#exp-portal) .contact-field.is-invalid .contact-field-error{ display: block; }
+  :is(#exp-page,#exp-portal) .contact-submit{ grid-column: 1 / -1; display: grid; gap: 10px; margin-top: 4px; }
+  :is(#exp-page,#exp-portal) .contact-submit .btn{
+    width: 100%;
+    min-height: 52px;
+    border: 0;
+    border-radius: 14px;
+    background: linear-gradient(90deg, #004b7c, #0075b8);
+    color: #fff;
+    font-size: 15px;
+  }
+  :is(#exp-page,#exp-portal) #contact-modal .contact-submit .btn:hover,
+  :is(#exp-page,#exp-portal) #contact-modal .contact-submit .btn:focus{
+    background: linear-gradient(90deg, #003e68, #00669f);
+    border: 0;
+    color: #fff;
+  }
+  :is(#exp-page,#exp-portal) .contact-form-status{
+    grid-column: 1 / -1;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    background: #fef3f2;
+    border: 1px solid #fecdca;
+    color: #b42318;
+  }
+  :is(#exp-page,#exp-portal) .contact-form-status-actions{ display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+  :is(#exp-page,#exp-portal) .contact-form-status a{ font-weight: 700; color: #024977; text-decoration: underline; }
+  :is(#exp-page,#exp-portal) .contact-success[hidden],
+  :is(#exp-page,#exp-portal) .contact-form[hidden]{ display: none; }
+  :is(#exp-page,#exp-portal) .contact-success{ display: grid; gap: 12px; }
+  :is(#exp-page,#exp-portal) .contact-success-badge{ width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #e6f4ec; color: #0f7b3e; }
+  :is(#exp-page,#exp-portal) .contact-success-badge svg{ width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.3; }
+  :is(#exp-page,#exp-portal) .contact-success-title{ margin: 0; font: 800 21px/1.15 Manrope, sans-serif; color: #142636; }
+  :is(#exp-page,#exp-portal) .contact-success-copy{ margin: 0; font-size: 14px; color: #51616b; }
+  :is(#exp-page,#exp-portal) .contact-success-summary{ display: grid; gap: 6px; padding: 12px; border-radius: 12px; border: 1px solid #d9e5ee; background: #f5f9fc; font-size: 13px; }
+  :is(#exp-page,#exp-portal) .contact-success-row{ display: flex; justify-content: space-between; gap: 10px; }
+  :is(#exp-page,#exp-portal) .contact-success-actions{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  :is(#exp-page,#exp-portal) #contact-modal .contact-reset-btn{ justify-self: start; padding: 6px 0; border: 0; background: transparent; color: #5b6d78; font-weight: 700; cursor: pointer; text-decoration: underline; }
+  :is(#exp-page,#exp-portal) .contact-privacy{ display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0; color: #62727c; font-size: 11px; }
+
+  :is(#exp-page,#exp-portal) .footer{
+    background: #F1EBE1;
+    color: var(--ink);
+    border-top: 1px solid var(--line);
+    padding: 75px 0 30px;
+    position: relative;
+    overflow: hidden;
+  }
+  :is(#exp-page,#exp-portal) .footer:before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, rgba(2, 91, 149, .78), rgba(149, 191, 71, .78), rgba(2, 91, 149, .35));
+  }
+  :is(#exp-page,#exp-portal) .footer:after{
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(46rem 24rem at 92% 6%, rgba(2, 91, 149, .065), transparent 70%),
+      radial-gradient(36rem 20rem at 8% 92%, rgba(149, 191, 71, .085), transparent 72%);
+  }
+  :is(#exp-page,#exp-portal) .footer .wrap{ position: relative; z-index: 1; }
+  :is(#exp-page,#exp-portal) .footer-banner{
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 26px 32px;
+    margin-bottom: 48px;
+    border-radius: 22px;
+    border: 1px solid rgba(157, 225, 255, .2);
+    background:
+      radial-gradient(420px 220px at 90% 10%, rgba(149, 191, 71, .22), transparent 68%),
+      linear-gradient(135deg, #06253c 0%, #024977 62%, #0b3352 100%);
+    box-shadow: 0 20px 44px rgba(1, 72, 118, .15);
+    color: #ffffff;
+  }
+  :is(#exp-page,#exp-portal) .footer-banner:before{
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, .045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, .045) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(90deg, transparent, #000 35%);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%);
+  }
+  :is(#exp-page,#exp-portal) .footer-banner-copy{ position: relative; z-index: 1; min-width: 0; }
+  :is(#exp-page,#exp-portal) .footer-banner-kicker{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #dff7ba;
+    margin-bottom: 8px;
+  }
+  :is(#exp-page,#exp-portal) .footer-banner-kicker i{
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #95bf47;
+    box-shadow: 0 0 0 4px rgba(149, 191, 71, .22);
+  }
+  :is(#exp-page,#exp-portal) .footer-banner h3{
+    margin: 0;
+    font: 700 clamp(1.25rem, 2.2vw, 1.72rem)/1.2 Manrope, sans-serif;
+    letter-spacing: -.03em;
+    color: #ffffff;
+    max-width: 600px;
+  }
+  :is(#exp-page,#exp-portal) .footer .footer-banner-cta{
+    position: relative;
+    z-index: 1;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 999px;
+    background: #FFFDF9;
+    color: #014876;
+    font: 800 13.5px/1 'DM Sans', sans-serif;
+    box-shadow: 0 10px 24px rgba(4, 24, 42, .22);
+    white-space: nowrap;
+    transition: transform .24s var(--ease), background .2s ease, color .2s ease, box-shadow .24s ease;
+  }
+  :is(#exp-page,#exp-portal) .footer .footer-banner-cta:hover,
+  :is(#exp-page,#exp-portal) .footer .footer-banner-cta:focus-visible{
+    transform: translateY(-2px);
+    background: #95bf47;
+    color: #092116;
+    box-shadow: 0 14px 28px rgba(4, 24, 42, .28);
+  }
+  :is(#exp-page,#exp-portal) .footer-grid{ display: grid; grid-template-columns: 1.85fr repeat(3, 1fr); gap: 44px; }
+  :is(#exp-page,#exp-portal) .footer-brand{ min-width: 0; }
+  :is(#exp-page,#exp-portal) .footer-logo{
+    background: #FFFDF9;
+    border: 1px solid rgba(2, 91, 149, .12);
+    box-shadow: 0 10px 26px rgba(24, 34, 46, .06);
+    display: inline-flex;
+    align-items: center;
+    border-radius: 12px;
+    padding: 12px 16px;
+    transition: transform .25s var(--ease), box-shadow .25s ease, border-color .25s ease;
+  }
+  :is(#exp-page,#exp-portal) .footer-logo:focus-visible{
+    transform: translateY(-2px);
+    border-color: rgba(2, 91, 149, .3);
+    box-shadow: 0 14px 30px rgba(2, 91, 149, .11);
+  }
+  @media (hover: hover) { :is(#exp-page,#exp-portal) .footer-logo:hover{
+    transform: translateY(-2px);
+    border-color: rgba(2, 91, 149, .3);
+    box-shadow: 0 14px 30px rgba(2, 91, 149, .11);
+  } }
+  :is(#exp-page,#exp-portal) .footer-logo img{ display: block; width: 148px; height: auto; }
+  :is(#exp-page,#exp-portal) .footer p, :is(#exp-page,#exp-portal) .footer a, :is(#exp-page,#exp-portal) .footer .foot-bottom{ color: #635E58; }
+  :is(#exp-page,#exp-portal) .footer p, :is(#exp-page,#exp-portal) .footer a{ font-size: 14px; }
+  :is(#exp-page,#exp-portal) .footer-brand p{
+    max-width: 310px;
+    margin: 18px 0 0;
+    line-height: 1.65;
+    color: #544F49;
+  }
+  :is(#exp-page,#exp-portal) .footer-badges{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  :is(#exp-page,#exp-portal) .footer-badges span{
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid #DED4C6;
+    background: #FFFDF9;
+    color: #014876;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .01em;
+  }
+  :is(#exp-page,#exp-portal) .footer .footer-col a{
+    width: fit-content;
+    font-weight: 500;
+    transition: color .2s ease, transform .22s var(--ease);
+  }
+  :is(#exp-page,#exp-portal) .footer .footer-col a:focus-visible{ color: var(--blue); transform: translateX(4px); }
+  @media (hover: hover) { :is(#exp-page,#exp-portal) .footer .footer-col a:hover{ color: var(--blue); transform: translateX(4px); } }
+  :is(#exp-page,#exp-portal) .footer-col{ display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  :is(#exp-page,#exp-portal) .footer-col b{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #DDD3C5;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #014876;
+  }
+  :is(#exp-page,#exp-portal) .footer-col b:before{
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--blue);
+    flex: none;
+  }
+  :is(#exp-page,#exp-portal) .foot-bottom{
+    border-top: 1px solid #D9D1C6;
+    margin-top: 56px;
+    padding-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 12.5px;
+  }
+  :is(#exp-page,#exp-portal) .foot-bottom > span:last-child{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #FFFDF9;
+    border: 1px solid #E2D9CB;
+    color: #014876;
+    font-weight: 700;
+    font-size: 11.5px;
+  }
+
+  @media (max-width: 760px) {
+    :is(#exp-page,#exp-portal) .contact-form{ grid-template-columns: 1fr; }
+    :is(#exp-page,#exp-portal) .contact-field input,
+    :is(#exp-page,#exp-portal) .contact-field select{ font-size: 16px; }
+    :is(#exp-page,#exp-portal) .footer{ padding: 54px 0 calc(94px + env(safe-area-inset-bottom, 0px)); }
+    :is(#exp-page,#exp-portal) .footer-banner{ flex-direction: column; align-items: flex-start; padding: 20px 18px; margin-bottom: 34px; gap: 16px; border-radius: 18px; }
+    :is(#exp-page,#exp-portal) .footer .footer-banner-cta{ width: 100%; }
+    :is(#exp-page,#exp-portal) .footer-grid{ grid-template-columns: 1fr 1fr; gap: 32px; }
+    :is(#exp-page,#exp-portal) .footer-grid > div:first-child{ grid-column: 1 / -1; }
+    :is(#exp-page,#exp-portal) .footer-col a{ padding-block: 5px; }
+    :is(#exp-page,#exp-portal) .foot-bottom{ flex-wrap: wrap; gap: 12px; margin-top: 38px; }
+  }
+  </style>
+
+  <section class="exp-cta" id="exp-cta">
+    <div class="wrap exp-reveal">
+      <span class="eyebrow kicker">READY TO TEST SMARTER?</span>
+      <h2>Turn high-intent traffic into higher conversion and order value.</h2>
+      <p>Share your Shopify storefront URL and primary goal—we will prepare a prioritized CRO &amp; Experimentation teardown.</p>
+      <div class="exp-cta-actions">
+        <button type="button" class="exp-cta-btn" data-contact-popup-trigger data-service="Conversion Rate Optimization" aria-haspopup="dialog" aria-controls="contact-modal">
+          Book Your CRO Audit
+          <span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+        </button>
+        <a class="exp-cta-link" href="https://blueslag.com/performance/">Explore Performance Marketing ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shared Contact Form Popup Modal -->
+  <div class="contact-modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" hidden>
+    <div class="contact-form-shell">
+      <button type="button" class="contact-modal-close" aria-label="Close contact form">&times;</button>
+      <h3 id="contact-modal-title" class="contact-form-heading">Let's build your experimentation plan.</h3>
+      <p class="contact-form-intro">Share your store URL and goal. Our CRO specialists will review your funnel first.</p>
+      <form class="contact-form" action="https://blueslag.com/contact-us/" method="get">
+        <input class="contact-honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="contact-field contact-field-wide">
+          <label for="exp-modal-name">Full name</label>
+          <input id="exp-modal-name" name="name" type="text" autocomplete="name" placeholder="John Doe" required>
+        </div>
+        <div class="contact-field contact-field-wide">
+          <label for="exp-modal-email">Work email</label>
+          <input id="exp-modal-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+        </div>
+        <div class="contact-field">
+          <label for="exp-modal-phone">WhatsApp number</label>
+          <input id="exp-modal-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 78XXX 9900">
+        </div>
+        <div class="contact-field">
+          <label for="exp-modal-service">Service needed</label>
+          <select id="exp-modal-service" name="service">
+            <option value="">Select a service</option>
+            <option selected>Conversion Rate Optimization</option>
+            <option>A/B Testing Retainer</option>
+            <option>Checkout Optimization</option>
+            <option>Shopify Store Development</option>
+            <option>Performance Marketing</option>
+          </select>
+        </div>
+        <div class="contact-field contact-field-wide">
+          <label for="exp-modal-website">Store website / Instagram URL</label>
+          <input id="exp-modal-website" name="website" type="url" autocomplete="url" placeholder="https://yourstore.com">
+        </div>
+        <div class="contact-submit">
+          <button type="submit" class="btn">Request CRO Audit</button>
+          <p class="contact-privacy">Free 15-minute CRO consultation. Zero obligation.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer exp-defer">
+  <div class="wrap">
+    <div class="footer-banner">
+      <div class="footer-banner-copy">
+        <span class="footer-banner-kicker"><i></i>BLUESLAG GROWTH STUDIO</span>
+        <h3>Ready to turn creatives, clicks &amp; code into compounding growth?</h3>
+      </div>
+      <a class="footer-banner-cta" href="https://blueslag.com/contact-us/">Start a conversation ↗</a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="https://blueslag.com/">
+          <img src="https://blueslag.com/wp-content/uploads/2026/12/cropped-cropped-Bluslag-Orignal-black-1.png" alt="Blueslag" loading="lazy" decoding="async">
+        </a>
+        <p>Creativity, performance and technology—working better together.</p>
+        <div class="footer-badges" aria-label="Core capabilities">
+          <span>UGC Studio</span>
+          <span>Paid Growth</span>
+          <span>CRO &amp; Testing</span>
+          <span>Shopify OS 2.0</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <b>Expertise</b>
+        <a href="https://blueslag.com/creative/">Creative &amp; UGC</a>
+        <a href="https://blueslag.com/performance/">Performance Marketing</a>
+        <a href="#exp-hero">CRO &amp; UX</a>
+        <a href="https://blueslag.com/development/">Shopify Development</a>
+        <a href="https://blueslag.com/#service-showcase">All services</a>
+      </div>
+      <div class="footer-col">
+        <b>Explore</b>
+        <a href="https://blueslag.com/">Home</a>
+        <a href="https://blueslag.com/case-studies/">Case Studies</a>
+        <a href="https://blueslag.com/go-with-flow/">Go With Flow</a>
+        <a href="https://blueslag.com/#solutions">Solutions</a>
+        <a href="https://blueslag.com/#results">Why Blueslag</a>
+      </div>
+      <div class="footer-col">
+        <b>Get in touch</b>
+        <a href="https://blueslag.com/">Blueslag.com</a>
+        <a href="https://blueslag.com/contact-us/">Contact us ↗</a>
+        <a href="#exp-hero">Back to top ↑</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Blueslag Technologies. All rights reserved.</span>
+      <span>Designed for what's next.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  // 1. Header contrast state over blue hero
+  const siteNav = document.querySelector('.nav');
+  const hero = document.getElementById('exp-hero');
+  if (siteNav && hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      siteNav.classList.toggle('nav-over-contact', entry.isIntersecting);
+    }, { threshold: 0.08 }).observe(hero);
+  }
+
+  // 2. Scroll reveal observer
+  const reveals = [...document.querySelectorAll('.exp-reveal')];
+  const revealIfVisible = (el) => {
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight * 1.05 && r.bottom > -20) {
+      el.classList.add('visible');
+      return true;
+    }
+    return false;
+  };
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    reveals.forEach((el) => el.classList.add('visible'));
+  } else {
+    const revObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+    reveals.forEach((el) => {
+      if (!revealIfVisible(el)) revObs.observe(el);
+    });
+    window.addEventListener('hashchange', () => {
+      requestAnimationFrame(() => reveals.forEach((el) => revealIfVisible(el)));
+    });
+  }
+
+  // 3. Interactive Hero Variant Switcher (Control vs Variant B)
+  const heroStates = {
+    control: {
+      cvr: '2.60%',
+      cvrDelta: 'Baseline store CVR',
+      atc: '9.1%',
+      atcDelta: 'Baseline ATC rate',
+      conf: '50%',
+      confDelta: 'Control traffic split',
+      scenario: 'Control A: Dense paragraph description & buried reviews below the fold',
+      tag: 'Baseline Cohort',
+      line: 'M10 92 L70 86 135 84 205 79 275 76 345 72 410 69',
+      area: 'M10 92 L70 86 135 84 205 79 275 76 345 72 410 69 V102 H10 Z'
+    },
+    variant: {
+      cvr: '3.42%',
+      cvrDelta: '+31.5% illustrative lift',
+      atc: '11.8%',
+      atcDelta: '+2.7 pts ATC gain',
+      conf: '98.4%',
+      confDelta: 'Winner threshold met',
+      scenario: 'Variant B: Scannable benefit bar, trust proof & sticky mobile ATC',
+      tag: 'Illustrative Win',
+      line: 'M10 92 L70 78 135 68 205 52 275 39 345 25 410 14',
+      area: 'M10 92 L70 78 135 68 205 52 275 39 345 25 410 14 V102 H10 Z'
+    }
+  };
+  const heroBtns = [...document.querySelectorAll('[data-hero-variant]')];
+  const heroLine = document.getElementById('expHeroLine');
+  const heroArea = document.getElementById('expHeroArea');
+  const heroLab = document.querySelector('.exp-lab');
+  // Briefly dim the changing values so the swap reads as an update, not a jump.
+  const flashSwap = (el) => {
+    if (!el) return;
+    el.classList.add('is-swapping');
+    clearTimeout(el._swapT);
+    el._swapT = setTimeout(() => el.classList.remove('is-swapping'), 160);
+  };
+  const setText = (sel, txt) => {
+    const el = document.querySelector(sel);
+    if (el) el.textContent = txt;
+  };
+  heroBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.heroVariant;
+      const cfg = heroStates[mode];
+      if (!cfg) return;
+      heroBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      setText('[data-lab-cvr]', cfg.cvr);
+      setText('[data-lab-cvr-delta]', cfg.cvrDelta);
+      setText('[data-lab-atc]', cfg.atc);
+      setText('[data-lab-atc-delta]', cfg.atcDelta);
+      setText('[data-lab-conf]', cfg.conf);
+      setText('[data-lab-conf-delta]', cfg.confDelta);
+      setText('[data-lab-scenario]', cfg.scenario);
+      setText('[data-lab-tag]', cfg.tag);
+      // Set both the attribute (Safari) and the CSS d property (animates in Chrome/Firefox).
+      if (heroLine) { heroLine.setAttribute('d', cfg.line); heroLine.style.d = `path("${cfg.line}")`; }
+      if (heroArea) { heroArea.setAttribute('d', cfg.area); heroArea.style.d = `path("${cfg.area}")`; }
+      flashSwap(heroLab);
+    });
+  });
+
+  // 4. Interactive A/B Testing Showcase Switcher
+  const abCases = {
+    pdp: {
+      category: 'Product Page Experiment',
+      title: 'Above-the-Fold Value & Proof Hierarchy',
+      outcome: 'Primary Goal: Add-to-Cart Rate',
+      hypothesis: 'Paid Meta shoppers decide within 5 seconds. Surfacing verified rating counts, scannable outcome bullets, and delivery ETAs directly above the ATC button cuts mobile hesitation.',
+      ctrlCta: 'Plain Add to Cart',
+      ctrlNote: 'Long paragraph copy above button; social proof buried below fold.',
+      varCta: 'Sticky ATC + Benefit Badges',
+      varNote: 'Scannable 3-bullet benefit bar, rating pill beside price, and persistent mobile CTA.',
+      guardrail: 'Return rate & page LCP < 2.1s'
+    },
+    cart: {
+      category: 'Slide-Out Cart Experiment',
+      title: 'Free Shipping Meter & 1-Click Upsell Drawer',
+      outcome: 'Primary Goal: Average Order Value',
+      hypothesis: 'Showing real-time proximity to a free-shipping tier with paired low-friction add-ons inside an AJAX cart drawer increases units per transaction.',
+      ctrlCta: 'Redirect to /cart Page',
+      ctrlNote: 'Full page navigation breaks browsing momentum and hides cross-sells.',
+      varCta: 'Progress Bar + 1-Tap Add',
+      varNote: 'Instant slide drawer with live shipping threshold progress and express checkout.',
+      guardrail: 'Cart-to-checkout initiation rate'
+    },
+    collection: {
+      category: 'Collection Discovery Experiment',
+      title: 'Benefit Filter Pills & Quick-Add Cards',
+      outcome: 'Primary Goal: PDP Click-Through Rate',
+      hypothesis: 'Letting first-time visitors filter collections by skin concern, size, or goal instead of generic tags reduces bounce on paid collection traffic.',
+      ctrlCta: 'Sidebar Dropdown Filters',
+      ctrlNote: 'Filters hidden inside modal menu on mobile with identical product tiles.',
+      varCta: 'Horizontal Outcome Chips',
+      varNote: 'Sticky 1-tap concern pills, clear bestseller tag, and quick variant swatch selector.',
+      guardrail: 'Bounce rate on paid collection sessions'
+    }
+  };
+  const abTabs = [...document.querySelectorAll('[data-ab-case]')];
+  const abBoard = document.querySelector('.exp-ab-board');
+  abTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const cfg = abCases[tab.dataset.abCase];
+      if (!cfg || tab.getAttribute('aria-pressed') === 'true') return;
+      abTabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+      flashSwap(abBoard);
+      // In the mobile swipe row, bring the tapped tab fully into view without moving the page.
+      const row = tab.parentElement;
+      if (row && row.scrollWidth > row.clientWidth) {
+        const r = row.getBoundingClientRect(), t = tab.getBoundingClientRect();
+        row.scrollBy({ left: (t.left + t.width / 2) - (r.left + r.width / 2), behavior: 'smooth' });
+      }
+      setText('[data-ab-category]', cfg.category);
+      setText('[data-ab-title]', cfg.title);
+      setText('[data-ab-outcome]', cfg.outcome);
+      setText('[data-ab-hypothesis]', cfg.hypothesis);
+      setText('[data-ab-ctrl-cta]', cfg.ctrlCta);
+      setText('[data-ab-ctrl-note]', cfg.ctrlNote);
+      setText('[data-ab-var-cta]', cfg.varCta);
+      setText('[data-ab-var-note]', cfg.varNote);
+      setText('[data-ab-guardrail]', cfg.guardrail);
+    });
+  });
+
+  // 5. Contact Form Modal & Direct FormSubmit / WhatsApp / Email Dispatch
+  const CONTACT_CONFIG = {
+    endpoint: 'https://formsubmit.co/ajax/blueslagtech@gmail.com',
+    whatsappNumber: '919589642003',
+    email: 'blueslagtech@gmail.com',
+    subject: 'New Blueslag Experimentation & CRO Inquiry'
+  };
+
+  const normalizeWebsite = (raw) => {
+    const value = (raw || '').trim();
+    if (!value) return '';
+    if (value.startsWith('@')) {
+      const handle = value.slice(1).trim().replace(/^\/+/, '');
+      return handle ? `https://instagram.com/${handle}` : '';
+    }
+    if (/^https?:\/\//i.test(value)) return value;
+    return `https://${value.replace(/^\/+/, '')}`;
+  };
+
+  const validateField = (input) => {
+    const name = input.getAttribute('name');
+    const value = input.value.trim();
+    if (name === 'name') return value.length >= 2 ? '' : 'Please enter your full name.';
+    if (name === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value) ? '' : 'Please enter a valid work email address.';
+    if (name === 'phone' && value) {
+      const digits = value.replace(/\D/g, '');
+      return digits.length >= 7 && digits.length <= 15 ? '' : 'Please enter a valid WhatsApp or phone number.';
+    }
+    if (name === 'website' && value) {
+      const normalized = normalizeWebsite(value);
+      try {
+        const parsed = new URL(normalized);
+        if (parsed.hostname.includes('.')) {
+          input.value = normalized;
+          return '';
+        }
+      } catch (_) {}
+      return 'Enter a valid website URL (e.g. yourstore.com) or @instagram.';
+    }
+    return '';
+  };
+
+  const buildBriefText = (data) => [
+    'Hi Blueslag team, I would like a CRO & Experimentation audit.',
+    `Name: ${data.name}`,
+    `Email: ${data.email}`,
+    data.phone ? `WhatsApp: ${data.phone}` : '',
+    data.service ? `Service: ${data.service}` : '',
+    data.website ? `Store / IG: ${data.website}` : ''
+  ].filter(Boolean).join('\n');
+
+  const getDirectUrls = (data) => {
+    const text = buildBriefText(data);
+    return {
+      waHref: `https://wa.me/${CONTACT_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`,
+      mailHref: `mailto:${CONTACT_CONFIG.email}?subject=${encodeURIComponent(`${CONTACT_CONFIG.subject} — ${data.name}`)}&body=${encodeURIComponent(text)}`
+    };
+  };
+
+  const bindContactForm = (form) => {
+    if (!form || form.dataset.contactBound === '1') return;
+    const shell = form.closest('.contact-form-shell');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (!shell || !submitBtn) return;
+    form.dataset.contactBound = '1';
+    form.noValidate = true;
+
+    const originalBtnHtml = submitBtn.innerHTML;
+    const inputs = [...form.querySelectorAll('input[name]:not([name="_gotcha"]), select[name]')];
+    inputs.forEach((input) => {
+      const field = input.closest('.contact-field');
+      if (!field) return;
+      const errEl = document.createElement('span');
+      errEl.className = 'contact-field-error';
+      errEl.setAttribute('aria-live', 'polite');
+      field.append(errEl);
+      input.addEventListener('input', () => {
+        field.classList.remove('is-invalid');
+        input.removeAttribute('aria-invalid');
+        errEl.textContent = '';
+      });
+    });
+
+    const statusBox = document.createElement('div');
+    statusBox.className = 'contact-form-status';
+    statusBox.hidden = true;
+    form.querySelector('.contact-submit')?.before(statusBox);
+
+    const successBox = document.createElement('div');
+    successBox.className = 'contact-success';
+    successBox.hidden = true;
+    shell.append(successBox);
+
+    const showSuccess = (data, deliveredViaApi) => {
+      const { waHref, mailHref } = getDirectUrls(data);
+      successBox.replaceChildren();
+      const badge = document.createElement('div');
+      badge.className = 'contact-success-badge';
+      badge.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7.5"/></svg>';
+      const title = document.createElement('h4');
+      title.className = 'contact-success-title';
+      title.textContent = deliveredViaApi ? `Thanks, ${data.name}!` : `Brief ready, ${data.name}!`;
+      const copy = document.createElement('p');
+      copy.className = 'contact-success-copy';
+      copy.textContent = deliveredViaApi
+        ? 'Your CRO audit inquiry has been sent to our team. We will get back shortly — or connect directly on WhatsApp.'
+        : 'Tap WhatsApp or Email below to send your pre-filled CRO inquiry directly to our team.';
+      const summary = document.createElement('div');
+      summary.className = 'contact-success-summary';
+      [
+        ['Email', data.email],
+        ['Service', data.service || 'Conversion Rate Optimization'],
+        ['WhatsApp', data.phone],
+        ['Website', data.website]
+      ].filter(([, val]) => Boolean(val)).forEach(([k, v]) => {
+        const row = document.createElement('div');
+        row.className = 'contact-success-row';
+        const s = document.createElement('span');
+        s.textContent = k;
+        const st = document.createElement('strong');
+        st.textContent = v;
+        row.append(s, st);
+        summary.append(row);
+      });
+      const actions = document.createElement('div');
+      actions.className = 'contact-success-actions';
+      const waBtn = document.createElement('a');
+      waBtn.className = 'btn';
+      waBtn.style.background = '#024977';
+      waBtn.href = waHref;
+      waBtn.target = '_blank';
+      waBtn.rel = 'noopener noreferrer';
+      waBtn.textContent = 'Chat on WhatsApp ↗';
+      const mailBtn = document.createElement('a');
+      mailBtn.className = 'btn light';
+      mailBtn.href = mailHref;
+      mailBtn.textContent = 'Send via Email';
+      actions.append(waBtn, mailBtn);
+      const resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'contact-reset-btn';
+      resetBtn.textContent = 'Send another inquiry';
+      resetBtn.addEventListener('click', () => {
+        form.reset();
+        statusBox.hidden = true;
+        successBox.hidden = true;
+        form.hidden = false;
+      });
+      successBox.append(badge, title, copy, summary, actions, resetBtn);
+      form.hidden = true;
+      successBox.hidden = false;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      statusBox.hidden = true;
+      const honeypot = form.querySelector('input[name="_gotcha"]');
+      if (honeypot && honeypot.value.trim()) {
+        showSuccess({ name: 'there', email: '' }, true);
+        return;
+      }
+      let firstInvalid = null;
+      inputs.forEach((input) => {
+        const field = input.closest('.contact-field');
+        const errEl = field?.querySelector('.contact-field-error');
+        const msg = validateField(input);
+        if (msg) {
+          if (!firstInvalid) firstInvalid = input;
+          field?.classList.add('is-invalid');
+          input.setAttribute('aria-invalid', 'true');
+          if (errEl) errEl.textContent = msg;
+        }
+      });
+      if (firstInvalid) { firstInvalid.focus(); return; }
+
+      const data = {
+        name: form.elements.name?.value.trim() || '',
+        email: form.elements.email?.value.trim() || '',
+        phone: form.elements.phone?.value.trim() || '',
+        service: form.elements.service?.value.trim() || 'Conversion Rate Optimization',
+        website: normalizeWebsite(form.elements.website?.value || ''),
+        source: 'Experimentation Page Popup Form'
+      };
+      if (window.location.protocol === 'file:') {
+        showSuccess(data, false);
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending inquiry...';
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 9000);
+      try {
+        const res = await fetch(CONTACT_CONFIG.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            name: data.name,
+            email: data.email,
+            phone: data.phone || 'Not provided',
+            service: data.service,
+            website: data.website || 'Not provided',
+            source: data.source,
+            pageUrl: window.location.href,
+            _subject: `${CONTACT_CONFIG.subject} (${data.name})`,
+            _replyto: data.email,
+            _template: 'table'
+          }),
+          signal: controller.signal
+        });
+        const json = await res.json().catch(() => null);
+        if (res.ok && json?.success !== false && json?.success !== 'false') {
+          showSuccess(data, true);
+          return;
+        }
+        statusBox.textContent = 'Submission could not be completed automatically. Tap below to send directly:';
+        const links = document.createElement('div');
+        links.className = 'contact-form-status-actions';
+        const { waHref, mailHref } = getDirectUrls(data);
+        const w = document.createElement('a'); w.href = waHref; w.target = '_blank'; w.rel = 'noopener noreferrer'; w.textContent = 'Send via WhatsApp ↗';
+        const m = document.createElement('a'); m.href = mailHref; m.textContent = 'Send via Email';
+        links.append(w, m);
+        statusBox.append(links);
+        statusBox.hidden = false;
+      } catch (_) {
+        showSuccess(data, false);
+      } finally {
+        clearTimeout(timeoutId);
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }
+    });
+  };
+
+  const modal = document.getElementById('contact-modal');
+  if (modal) {
+    const closeBtn = modal.querySelector('.contact-modal-close');
+    const firstInput = modal.querySelector('#exp-modal-name');
+    const serviceSelect = modal.querySelector('#exp-modal-service');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lastTrigger = null;
+    let closeTimer = 0;
+
+    bindContactForm(modal.querySelector('.contact-form'));
+
+    const openModal = (trigger) => {
+      clearTimeout(closeTimer);
+      lastTrigger = trigger || document.activeElement;
+      if (trigger?.dataset?.service && serviceSelect) serviceSelect.value = trigger.dataset.service;
+      if (document.body) { const portal = (document.getElementById('exp-portal') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'exp-portal', className: 'exp-page' }))); if (modal.parentElement !== portal) portal.append(modal); }
+      modal.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      requestAnimationFrame(() => modal.classList.add('is-open'));
+      if (firstInput) firstInput.focus({ preventScroll: true });
+    };
+
+    const closeModal = () => {
+      modal.classList.remove('is-open');
+      document.documentElement.style.overflow = '';
+      clearTimeout(closeTimer);
+      const finish = () => {
+        modal.hidden = true;
+        if (lastTrigger && typeof lastTrigger.focus === 'function' && lastTrigger.offsetParent !== null) {
+          lastTrigger.focus({ preventScroll: true });
+        }
+      };
+      if (reduce) finish();
+      else closeTimer = setTimeout(finish, 260);
+    };
+
+    const getFocusable = () => [...modal.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')];
+    document.addEventListener('click', (event) => {
+      const trigger = event.target instanceof Element ? event.target.closest('[data-contact-popup-trigger]') : null;
+      if (!trigger) return;
+      openModal(trigger);
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (event) => { if (event.target === modal) closeModal(); });
+    modal.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const focusable = getFocusable();
+      if (!focusable.length) return;
+      if (event.shiftKey && document.activeElement === focusable[0]) {
+        event.preventDefault();
+        focusable[focusable.length - 1].focus();
+      } else if (!event.shiftKey && document.activeElement === focusable[focusable.length - 1]) {
+        event.preventDefault();
+        focusable[0].focus();
+      }
+    });
+  }
+})();
+</script>
+
+</div><!-- /#exp-page -->
+
+
+<!-- =====================================================================
+  15. CURSOR TRAIL (site-wide, Elementor Custom HTML / Custom Code ready)
+  A glowing cursor dot, a dot grid revealed around the pointer and a
+  particle trail. Colours follow the section under the pointer:
+  brand blue on light sections, lime on dark navy sections.
+
+  - Runs across the whole page, hero included. To switch it off for an
+    area, add data-trail-off to that element.
+  - Off on touch screens, for reduced-motion users and in the
+    Elementor editor. The normal mouse pointer always stays visible.
+  - Site-wide use: paste once into Elementor > Custom Code (body end),
+    or into the footer template. Safe to include twice: it runs once.
+===================================================================== -->
+<style>
+  .bs-trail-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 480px;
+    height: 480px;
+    pointer-events: none;
+    background-image: radial-gradient(circle, var(--bs-trail-grid, rgba(2, 91, 149, .6)) .9px, transparent 1.4px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(circle 240px at 50% 50%, #000 0%, rgba(0, 0, 0, .5) 45%, transparent 100%);
+    mask-image: radial-gradient(circle 240px at 50% 50%, #000 0%, rgba(0, 0, 0, .5) 45%, transparent 100%);
+    opacity: 0;
+    transition: opacity .6s ease-out;
+    will-change: transform;
+  }
+  .bs-trail-grid.is-on { opacity: .34; }
+  .bs-trail-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+  }
+  .bs-cursor {
+    --bs-accent: 2, 91, 149;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .25s cubic-bezier(.22, 1, .36, 1);
+  }
+  .bs-cursor[data-visible="true"] { opacity: 1; }
+  .bs-cursor[data-tone="dark"] { --bs-accent: 183, 229, 71; }
+  .bs-cursor__dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: .7rem;
+    height: .7rem;
+    border-radius: 50%;
+    background: rgb(var(--bs-accent));
+    box-shadow: 0 0 6px rgba(var(--bs-accent), .9), 0 0 22px rgba(var(--bs-accent), .45);
+    transform: translate(-50%, -50%);
+    animation: bs-cursor-breathe 2.6s ease-in-out infinite;
+    transition: width .35s cubic-bezier(.22, 1, .36, 1), height .35s cubic-bezier(.22, 1, .36, 1), background-color .25s ease, box-shadow .35s ease;
+  }
+  .bs-cursor[data-state="link"] .bs-cursor__dot {
+    width: 2.75rem;
+    height: 2.75rem;
+    background: rgba(var(--bs-accent), .14);
+    box-shadow: 0 0 28px rgba(var(--bs-accent), .35), inset 0 0 0 1px rgba(var(--bs-accent), .35);
+    animation: none;
+  }
+  .bs-cursor.is-down .bs-cursor__dot { width: .5rem; height: .5rem; }
+  .bs-cursor.is-down[data-state="link"] .bs-cursor__dot { width: 2.25rem; height: 2.25rem; }
+  @keyframes bs-cursor-breathe {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.18); }
+  }
+</style>
+<script>
+(() => {
+  'use strict';
+  if (window.__bsCursorTrail) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Editable settings
+  const CONFIG = {
+    // Areas with no trail (add data-trail-off to any element)
+    offSelectors: '[data-trail-off]',
+    // Set to true to switch the trail off over each page's hero (the first section inside main)
+    skipHero: false,
+    light: { accent: '2, 91, 149', particle: '2, 91, 149', grid: 'rgba(2, 91, 149, .6)' },   // brand blue on paper
+    dark: { accent: '183, 229, 71', particle: '245, 245, 242', grid: 'rgba(245, 245, 242, .55)' }, // lime on navy
+    gridSize: 22,
+    spawnEvery: 14,    // px of pointer travel per particle
+    maxParticles: 90
+  };
+
+  const start = () => {
+    if (window.__bsCursorTrail) return;
+    if (document.body.classList.contains('elementor-editor-active')) return;
+    window.__bsCursorTrail = true;
+
+    const hero = CONFIG.skipHero ? document.querySelector('main section') : null;
+    const offEls = () => {
+      const list = [...document.querySelectorAll(CONFIG.offSelectors)];
+      if (hero) list.push(hero);
+      return list;
+    };
+    let offList = offEls();
+
+    // Layers
+    const grid = document.createElement('div');
+    grid.className = 'bs-trail-grid';
+    grid.setAttribute('aria-hidden', 'true');
+    const cursor = document.createElement('div');
+    cursor.className = 'bs-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    cursor.innerHTML = '<span class="bs-cursor__dot"></span>';
+    const canvas = document.createElement('canvas');
+    canvas.className = 'bs-trail-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.append(grid, canvas, cursor);
+
+    const ctx = canvas.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+    const size = () => {
+      canvas.width = Math.round(window.innerWidth * dpr);
+      canvas.height = Math.round(window.innerHeight * dpr);
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    size();
+    window.addEventListener('resize', () => { size(); offList = offEls(); });
+
+    // Light or dark under the pointer, read from the nearest painted background
+    const lum = (r, g, b) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    const parseColor = (str) => {
+      const m = str.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?/);
+      if (m) {
+        let a = m[4] === undefined ? 1 : parseFloat(m[4]);
+        if (m[4] && m[4].endsWith('%')) a /= 100;
+        return { r: +m[1], g: +m[2], b: +m[3], a };
+      }
+      const h = str.match(/#([0-9a-f]{6}|[0-9a-f]{3})\b/i);
+      if (h) {
+        let x = h[1];
+        if (x.length === 3) x = x.split('').map((c) => c + c).join('');
+        return { r: parseInt(x.slice(0, 2), 16), g: parseInt(x.slice(2, 4), 16), b: parseInt(x.slice(4, 6), 16), a: 1 };
+      }
+      return null;
+    };
+    // Split a CSS list on top-level commas only
+    const splitTop = (str) => {
+      const out = [];
+      let depth = 0, cur = '';
+      for (const ch of str) {
+        if (ch === '(') depth++;
+        if (ch === ')') depth--;
+        if (ch === ',' && depth === 0) { out.push(cur.trim()); cur = ''; } else cur += ch;
+      }
+      if (cur.trim()) out.push(cur.trim());
+      return out;
+    };
+    const DIRS = { 'to top': 0, 'to right': 90, 'to bottom': 180, 'to left': 270 };
+    // Colour of one gradient layer at the pointer (linear gradients are sampled
+    // along their direction; radial and conic use their middle opaque stop)
+    const gradientColor = (layer, rect, x, y) => {
+      const m = layer.match(/^(?:repeating-)?(linear|radial|conic)-gradient\((.*)\)$/s);
+      if (!m) return null;
+      const args = splitTop(m[2]);
+      let dir = 180;
+      if (args.length && !parseColor(args[0])) {
+        const first = args.shift();
+        if (m[1] === 'linear') {
+          const deg = first.match(/^(-?[\d.]+)deg$/);
+          const turn = first.match(/^(-?[\d.]+)turn$/);
+          dir = deg ? +deg[1] : turn ? +turn[1] * 360 : (first in DIRS ? DIRS[first] : null);
+        }
+      }
+      const stops = args.map((arg) => {
+        const c = parseColor(arg);
+        if (!c) return null;
+        const p = arg.match(/(-?[\d.]+)%\s*$/);
+        return { c, p: p ? +p[1] / 100 : null };
+      }).filter(Boolean);
+      if (!stops.length) return null;
+      stops.forEach((st, i) => { if (st.p === null) st.p = stops.length === 1 ? 0 : i / (stops.length - 1); });
+      if (m[1] !== 'linear' || dir === null) {
+        const solid = stops.filter((st) => st.c.a > .5);
+        return solid.length ? solid[Math.floor(solid.length / 2)].c : null;
+      }
+      const rad = dir * Math.PI / 180;
+      const dx = Math.sin(rad), dy = -Math.cos(rad);
+      const len = Math.abs(rect.width * dx) + Math.abs(rect.height * dy) || 1;
+      const px = x - (rect.left + rect.width / 2), py = y - (rect.top + rect.height / 2);
+      const t = Math.max(0, Math.min(1, (px * dx + py * dy) / len + .5));
+      let lo = stops[0], hi = stops[stops.length - 1];
+      for (let i = 0; i < stops.length - 1; i++) {
+        if (t >= stops[i].p && t <= stops[i + 1].p) { lo = stops[i]; hi = stops[i + 1]; break; }
+      }
+      if (t <= stops[0].p) return stops[0].c;
+      if (t >= stops[stops.length - 1].p) return stops[stops.length - 1].c;
+      const k = hi.p === lo.p ? 0 : (t - lo.p) / (hi.p - lo.p);
+      const mix = (u, v) => u + (v - u) * k;
+      return { r: mix(lo.c.r, hi.c.r), g: mix(lo.c.g, hi.c.g), b: mix(lo.c.b, hi.c.b), a: mix(lo.c.a, hi.c.a) };
+    };
+    // Light or dark under the pointer: the nearest painted background wins.
+    // Add data-trail-tone="dark" or "light" to any element to set it by hand.
+    const toneOf = (el, x, y) => {
+      for (let node = el; node && node.nodeType === 1; node = node.parentElement) {
+        const forced = node.getAttribute('data-trail-tone');
+        if (forced === 'dark' || forced === 'light') return forced;
+        if (node.tagName === 'IMG' || node.tagName === 'VIDEO' || node.tagName === 'CANVAS') continue;
+        const s = getComputedStyle(node);
+        let colour = null;
+        if (s.backgroundImage.includes('gradient')) {
+          const rect = node.getBoundingClientRect();
+          for (const layer of splitTop(s.backgroundImage)) {
+            const c = gradientColor(layer, rect, x, y);
+            if (c && c.a > .5) { colour = c; break; }
+          }
+        }
+        if (!colour) {
+          const bg = parseColor(s.backgroundColor);
+          if (bg && bg.a > .5) colour = bg;
+        }
+        if (colour) return lum(colour.r, colour.g, colour.b) < .45 ? 'dark' : 'light';
+      }
+      return 'light';
+    };
+
+    let tx = -100, ty = -100;   // pointer
+    let cx = -100, cy = -100;   // eased cursor dot
+    let lx = -100, ly = -100;   // last spawn point
+    let onLink = false;
+    let enabled = false;
+    let tone = 'light';
+    let raf = 0;
+    const parts = [];
+
+    const setTone = (t) => {
+      if (t === tone) return;
+      tone = t;
+      cursor.dataset.tone = t;
+      grid.style.setProperty('--bs-trail-grid', CONFIG[t].grid);
+    };
+    cursor.dataset.tone = tone;
+    grid.style.setProperty('--bs-trail-grid', CONFIG.light.grid);
+
+    const spawn = (x, y, accent, burst) => {
+      const ang = Math.random() * Math.PI * 2;
+      const sp = burst ? .6 + 1.4 * Math.random() : .15 * Math.random();
+      parts.push({
+        x: x + (burst ? 0 : (Math.random() - .5) * 10),
+        y: y + (burst ? 0 : (Math.random() - .5) * 10),
+        vx: Math.cos(ang) * sp,
+        vy: Math.sin(ang) * sp,
+        born: performance.now(),
+        life: burst ? 650 : 1100 * (.7 + .5 * Math.random()),
+        r: burst ? 1.8 : 1 + 1.1 * Math.random(),
+        accent,
+        tone
+      });
+      if (parts.length > CONFIG.maxParticles) parts.shift();
+    };
+
+    const frame = (now) => {
+      raf = 0;
+      cx += (tx - cx) * .2;
+      cy += (ty - cy) * .2;
+      cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+      // Grid layer follows the pointer; its dots stay locked to the page grid
+      const g = CONFIG.gridSize;
+      const gx = tx - 240, gy = ty - 240;
+      grid.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+      grid.style.backgroundPosition = `${-(((gx % g) + g) % g)}px ${-(((gy % g) + g) % g)}px`;
+
+      if (ctx) {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = parts.length - 1; i >= 0; i--) {
+          const p = parts[i];
+          const t = (now - p.born) / p.life;
+          if (t >= 1) { parts.splice(i, 1); continue; }
+          if (onLink && !p.accent) {
+            p.x += (cx - p.x) * .08;
+            p.y += (cy - p.y) * .08;
+          } else {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vx *= .96;
+            p.vy *= .96;
+          }
+          const strong = p.accent || onLink;
+          const pal = CONFIG[p.tone];
+          const alpha = (1 - t) * (strong ? .85 : (p.tone === 'dark' ? .4 : .45));
+          ctx.fillStyle = `rgba(${strong ? pal.accent : pal.particle}, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * (1 - .4 * t), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      if (Math.abs(tx - cx) + Math.abs(ty - cy) > .1 || parts.length) raf = requestAnimationFrame(frame);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+    const inOffArea = (x, y, target) => {
+      if (target && target.closest && target.closest(CONFIG.offSelectors)) return true;
+      return offList.some((el) => {
+        const r = el.getBoundingClientRect();
+        return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+      });
+    };
+    const hide = () => {
+      enabled = false;
+      cursor.dataset.visible = 'false';
+      grid.classList.remove('is-on');
+    };
+
+    let lastTarget = null;
+    let toneAt = 0;
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      tx = e.clientX;
+      ty = e.clientY;
+      const target = e.target instanceof Element ? e.target : null;
+
+      if (inOffArea(tx, ty, target)) {
+        if (enabled) hide();
+        // Snap so the dot does not glide in from the hero when it reappears
+        cx = tx; cy = ty; lx = tx; ly = ty;
+        kick();
+        return;
+      }
+      if (!enabled) { enabled = true; cx = tx; cy = ty; lx = tx; ly = ty; }
+      cursor.dataset.visible = 'true';
+      grid.classList.add('is-on');
+
+      // Re-read the tone when the element changes, and a few times a second
+      // inside one element (gradients change colour across a section)
+      const now = performance.now();
+      if (target !== lastTarget || now - toneAt > 120) {
+        toneAt = now;
+        setTone(target ? toneOf(target, tx, ty) : 'light');
+      }
+      if (target !== lastTarget) {
+        lastTarget = target;
+        onLink = !!(target && target.closest('a, button, summary, label, input, select, textarea, [role="button"], [data-case-open]'));
+        cursor.dataset.state = onLink ? 'link' : 'idle';
+      }
+
+      const typing = target && target.closest('input, textarea, select');
+      const dist = Math.hypot(tx - lx, ty - ly);
+      if (!typing && dist > CONFIG.spawnEvery) {
+        const n = Math.min(4, Math.floor(dist / CONFIG.spawnEvery));
+        for (let k = 1; k <= n; k++) spawn(lx + (tx - lx) * k / n, ly + (ty - ly) * k / n, onLink, false);
+        lx = tx;
+        ly = ty;
+      }
+      kick();
+    }, { passive: true });
+
+    // Page scroll changes what sits under a still pointer
+    window.addEventListener('scroll', () => {
+      lastTarget = null;
+      if (tx < 0) return;
+      const under = document.elementFromPoint(tx, ty);
+      if (inOffArea(tx, ty, under)) { if (enabled) hide(); return; }
+      if (under) setTone(toneOf(under, tx, ty));
+    }, { passive: true });
+
+    document.documentElement.addEventListener('pointerleave', hide);
+    window.addEventListener('blur', hide);
+    window.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || !enabled) return;
+      cursor.classList.add('is-down');
+      for (let k = 0; k < 9; k++) spawn(e.clientX, e.clientY, true, true);
+      kick();
+    });
+    window.addEventListener('pointerup', () => cursor.classList.remove('is-down'));
+  };
+
+  if (document.body) start();
+  else document.addEventListener('DOMContentLoaded', start);
+})();
+</script>
+<!-- End 15. Cursor Trail -->
